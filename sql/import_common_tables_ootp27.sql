@@ -34,7 +34,7 @@ create temporary table messages
     body             text
 );
 
-\copy messages FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPORBL-55.lg/import_export/csv/messages.csv' DELIMITER ',' NULL AS 'NULL' ESCAPE '\' CSV HEADER encoding 'UTF-8';
+\copy messages FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/ootp/messages.csv' DELIMITER ',' NULL AS 'NULL' ESCAPE '\' CSV HEADER encoding 'UTF-8';
 
 
 INSERT INTO common.message (message_id, subject, player_id, team_id, league_id, importance_id, message_type_id, hype_id, sender_type_id, sender_id, recipient_id, trade_id, message_date, deleted_status, notify_status, ongoing_story_id, text_is_modified_status, body)

@@ -446,8 +446,7 @@ SET duration = crh.duration - c.duration::datemultirange,
     modified_by = CURRENT_USER,
     modified_ts = NOW()
 FROM c
-WHERE c.human_manager_id = crh.human_manager_id
-AND c.team_id = crh.team_id
+WHERE c.team_id = crh.team_id
 AND crh.duration @> c.duration
 ;
 

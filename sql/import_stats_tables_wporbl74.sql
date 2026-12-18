@@ -2528,7 +2528,7 @@ create temporary table players_game_pitching_stats
     outs      integer,
     sd        integer,
     md        integer,
-    PRIMARY KEY (player_id, game_id)
+    PRIMARY KEY (player_id, year, game_id)
 );
 
 \copy players_game_pitching_stats FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPORBL-74.lg/import_export/csv/players_game_pitching_stats.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';

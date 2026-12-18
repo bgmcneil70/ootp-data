@@ -6,6 +6,7 @@ create temporary table leagues
     nation_id                              integer,
     language_id                            integer,
     gender                                 integer,
+    reputation                             integer,
     historical_league                      integer,
     logo_file_name                         text,
     players_path                           text,
@@ -165,7 +166,7 @@ create temporary table leagues
     scouting_coach_id                      integer
 );
 
-\copy leagues FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPORBL-55.lg/import_export/csv/leagues.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
+\copy leagues FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/ootp/leagues.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
 
 create temporary table teams
 (
@@ -198,7 +199,7 @@ create temporary table teams
     historical_id               text
 );
 
-\copy teams FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPORBL-55.lg/import_export/csv/teams.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
+\copy teams FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/ootp/teams.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
 
 create temporary table players
 (
@@ -304,6 +305,8 @@ create temporary table players
     strategy_defensive_sub      integer,
     strategy_dtd_sit_min        integer,
     strategy_dtd_allow_ph       integer,
+    strategy_two_way            integer,
+    strategy_two_way_dh         integer,
     local_pop                   integer,
     national_pop                integer,
     draft_protected             integer,
@@ -320,7 +323,7 @@ create temporary table players
     loan_team_id                integer
 );
 
-\copy players FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPORBL-55.lg/import_export/csv/players.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
+\copy players FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/ootp/players.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
 
 INSERT INTO league.league(league_id,
 name_text,
@@ -936,7 +939,7 @@ create temporary table divisions
     PRIMARY KEY (league_id, sub_league_id, division_id)
 );
 
-\copy divisions FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPORBL-55.lg/import_export/csv/divisions.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
+\copy divisions FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/ootp/divisions.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
 
 INSERT INTO league.league (league_id)
 select DISTINCT t.league_id
@@ -972,7 +975,7 @@ create temporary table sub_leagues
     PRIMARY KEY (league_id, sub_league_id)
 );
 
-\copy sub_leagues FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPORBL-55.lg/import_export/csv/sub_leagues.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
+\copy sub_leagues FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/ootp/sub_leagues.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
 
 INSERT INTO league.sub_league (league_id, sub_league_id, name_text, name_abbr, gender_id, designated_hitter_status)
 SELECT sl.league_id,
@@ -1032,6 +1035,8 @@ FROM league.division
 create temporary table parks
 (
     park_id                           integer PRIMARY KEY,
+    longitude                         double precision,
+    latitude                          double precision,
     dimensions_x                      integer,
     dimensions_y                      integer,
     batter_left_x                     integer,
@@ -1126,7 +1131,7 @@ create temporary table parks
     home_team_dugout_is_at_first_base integer
 );
 
-\copy parks FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPORBL-55.lg/import_export/csv/parks.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
+\copy parks FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/ootp/parks.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
 
 INSERT INTO team.venue (venue_id, v_dimensions_x, v_dimensions_y, v_batter_left_x, v_batter_left_y, v_batter_right_x, v_batter_right_y, v_bases_x, v_bases_y, v_positions_x, v_positions_y, v_batting_average, v_batting_average_l, v_batting_average_r, v_double, v_triple, v_home_run, v_home_run_r, v_home_run_l, v_temperature, v_rain, v_wind, v_wind_direction,
                         v_distances, v_wall_heights, name_text, v_picture, v_picture_night, nation_id, v_capacity, venue_type_id, v_foul_ground, turf_id, gender_id, v_model_folder, v_file_name_3d_model, home_team_dugout_is_at_first_base_status)
@@ -1340,10 +1345,15 @@ ON CONFLICT (team_id) DO UPDATE
         modified_ts = now()
     ;
 
+INSERT INTO team.team (team_id)
+SELECT DISTINCT players.last_team_id
+FROM players
+ON CONFLICT (team_id) DO NOTHING ;
+
 INSERT INTO player.player as p2 (player_id, team_id, league_id, position_id, role_id, first_name, last_name, nick_name, date_of_birth, city_of_birth_id, nation_id, second_nation_id, weight, height, retired_status, free_agent_status, last_league_id, last_team_id, organization_id, last_organization_id, language_id, uniform_number, experience, bats_id, throws_id, personality_greed, personality_loyalty, personality_play_for_winner, personality_work_ethic, personality_intelligence, personality_leader, historical_team_id, best_contract_offer_id, is_injured_status, dtd_injury_status, career_ending_injury_status, injury_il_left, injury_il_playoff_round, injury_left, dtd_injury_effect, dtd_injury_effect_hit, dtd_injury_effect_throw, dtd_injury_effect_run, injury_id, prone_overall, prone_leg, prone_back, prone_arm, fatigue_pitches, fatigue_points, fatigue_played_today,
                           college_status, acquired_id, acquired_date, draft_season, draft_round, draft_supplemental, draft_pick, draft_overall_pick, draft_eligible_status, hsc_status, red_shirt_status, picked_in_draft_status, school_id, commit_school_id, hidden_status, draft_league_id, draft_team_id, turned_coach_status, hall_of_fame_status, rust, inducted_season, strategy_override_team, strategy_stealing, strategy_running, strategy_bunt_for_hit, strategy_sac_bunt, strategy_hit_run, strategy_hook_start,
                           strategy_hook_relief, strategy_pitch_count, strategy_pitch_around, strategy_never_pinch_hit, strategy_defensive_sub, strategy_dtd_sit_min, strategy_dtd_allow_ph, local_popularity_id, national_popularity_id, draft_protected_status,
-                          morale, morale_mod, morale_player_performance, morale_team_performance, morale_team_transactions, expectation_id, morale_player_role, on_loan_status, loan_league_id, loan_team_id)
+                          morale, morale_mod, morale_player_performance, morale_team_performance, morale_team_transactions, expectation_id, morale_player_role, on_loan_status, loan_league_id, loan_team_id, strategy_two_way, strategy_two_way_dh)
 SELECT
     player_id,
     CASE WHEN team_id > 0 THEN team_id END,
@@ -1456,10 +1466,12 @@ SELECT
     morale_player_role,
     on_loan::boolean,
     CASE WHEN loan_league_id > 0 THEN loan_league_id END,
-    CASE WHEN loan_team_id > 0 THEN loan_team_id END
+    CASE WHEN loan_team_id > 0 THEN loan_team_id END,
+    strategy_two_way,
+    strategy_two_way_dh
 FROM players p
 WHERE age < 1000
-EXCEPT SELECT player_id, team_id, league_id, position_id, role_id, first_name, last_name, nick_name, date_of_birth, city_of_birth_id, nation_id, second_nation_id, weight, height, retired_status, free_agent_status, last_league_id, last_team_id, organization_id, last_organization_id, language_id, uniform_number, experience, bats_id, throws_id, personality_greed, personality_loyalty, personality_play_for_winner, personality_work_ethic, personality_intelligence, personality_leader, historical_team_id, best_contract_offer_id, is_injured_status, dtd_injury_status, career_ending_injury_status, injury_il_left, injury_il_playoff_round, injury_left, dtd_injury_effect, dtd_injury_effect_hit, dtd_injury_effect_throw, dtd_injury_effect_run, injury_id, prone_overall, prone_leg, prone_back, prone_arm, fatigue_pitches, fatigue_points, fatigue_played_today, college_status, acquired_id, acquired_date, draft_season, draft_round, draft_supplemental, draft_pick, draft_overall_pick, draft_eligible_status, hsc_status, red_shirt_status, picked_in_draft_status, school_id, commit_school_id, hidden_status, draft_league_id, draft_team_id, turned_coach_status, hall_of_fame_status, rust, inducted_season, strategy_override_team, strategy_stealing, strategy_running, strategy_bunt_for_hit, strategy_sac_bunt, strategy_hit_run, strategy_hook_start, strategy_hook_relief, strategy_pitch_count, strategy_pitch_around, strategy_never_pinch_hit, strategy_defensive_sub, strategy_dtd_sit_min, strategy_dtd_allow_ph, local_popularity_id, national_popularity_id, draft_protected_status, morale, morale_mod, morale_player_performance, morale_team_performance, morale_team_transactions, expectation_id, morale_player_role, on_loan_status, loan_league_id, loan_team_id
+EXCEPT SELECT player_id, team_id, league_id, position_id, role_id, first_name, last_name, nick_name, date_of_birth, city_of_birth_id, nation_id, second_nation_id, weight, height, retired_status, free_agent_status, last_league_id, last_team_id, organization_id, last_organization_id, language_id, uniform_number, experience, bats_id, throws_id, personality_greed, personality_loyalty, personality_play_for_winner, personality_work_ethic, personality_intelligence, personality_leader, historical_team_id, best_contract_offer_id, is_injured_status, dtd_injury_status, career_ending_injury_status, injury_il_left, injury_il_playoff_round, injury_left, dtd_injury_effect, dtd_injury_effect_hit, dtd_injury_effect_throw, dtd_injury_effect_run, injury_id, prone_overall, prone_leg, prone_back, prone_arm, fatigue_pitches, fatigue_points, fatigue_played_today, college_status, acquired_id, acquired_date, draft_season, draft_round, draft_supplemental, draft_pick, draft_overall_pick, draft_eligible_status, hsc_status, red_shirt_status, picked_in_draft_status, school_id, commit_school_id, hidden_status, draft_league_id, draft_team_id, turned_coach_status, hall_of_fame_status, rust, inducted_season, strategy_override_team, strategy_stealing, strategy_running, strategy_bunt_for_hit, strategy_sac_bunt, strategy_hit_run, strategy_hook_start, strategy_hook_relief, strategy_pitch_count, strategy_pitch_around, strategy_never_pinch_hit, strategy_defensive_sub, strategy_dtd_sit_min, strategy_dtd_allow_ph, local_popularity_id, national_popularity_id, draft_protected_status, morale, morale_mod, morale_player_performance, morale_team_performance, morale_team_transactions, expectation_id, morale_player_role, on_loan_status, loan_league_id, loan_team_id, strategy_two_way, strategy_two_way_dh
        FROM player.player
 ON CONFLICT (player_id) DO UPDATE
     SET
@@ -1548,6 +1560,8 @@ ON CONFLICT (player_id) DO UPDATE
         strategy_defensive_sub = EXCLUDED.strategy_defensive_sub ,
         strategy_dtd_sit_min = EXCLUDED.strategy_dtd_sit_min ,
         strategy_dtd_allow_ph = EXCLUDED.strategy_dtd_allow_ph ,
+        strategy_two_way = EXCLUDED.strategy_two_way ,
+        strategy_two_way_dh = EXCLUDED.strategy_two_way_dh ,
         local_popularity_id = EXCLUDED.local_popularity_id ,
         national_popularity_id = EXCLUDED.national_popularity_id ,
         draft_protected_status = EXCLUDED.draft_protected_status ,
@@ -1566,7 +1580,8 @@ ON CONFLICT (player_id) DO UPDATE
     ;
 
 insert into player.coach (coach_id, first_name, last_name)
-values (-1, 'OSA','Scout')
+values (-1, 'OSA','Scout'),
+        (0, '?','?')
 ON CONFLICT (coach_id) DO NOTHING;
 
 create temporary table coaches
@@ -1671,7 +1686,7 @@ create temporary table coaches
     negative_relation           integer
 );
 
-\copy coaches FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPORBL-55.lg/import_export/csv/coaches.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
+\copy coaches FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/ootp/coaches.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
 
 INSERT INTO player.coach(
     coach_id,

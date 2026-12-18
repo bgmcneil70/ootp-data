@@ -1,232 +1,3 @@
-create temporary table leagues
-(
-    league_id                              integer PRIMARY KEY,
-    name                                   text,
-    abbr                                   text,
-    nation_id                              integer,
-    language_id                            integer,
-    gender                                 integer,
-    historical_league                      integer,
-    logo_file_name                         text,
-    players_path                           text,
-    start_date                             date,
-    preferred_start_date                   date,
-    pitcher_award_name                     text,
-    mvp_award_name                         text,
-    rookie_award_name                      text,
-    defense_award_name                     text,
-    fictional_players                      integer,
-    start_fantasy_draft                    integer,
-    trading_deadline                       integer,
-    winter_meetings                        integer,
-    arbitration_offering                   integer,
-    show_draft_pool                        integer,
-    rosters_expanded                       integer,
-    draft_date                             date,
-    rule_5_draft_date                      date,
-    international_fa_date                  date,
-    roster_expand_date                     date,
-    trade_deadline_date                    date,
-    allstar_date                           date,
-    days_until_deadline                    integer,
-    next_draft_type                        integer,
-    parent_league_id                       integer,
-    league_state                           integer,
-    season_year                            integer,
-    historical_year                        integer,
-    league_level                           integer,
-    stats_detail                           integer,
-    historical_import_path                 text,
-    foreigner_percentage                   integer,
-    was_ootp6                              integer,
-    was_65                                 integer,
-    allstar_game                           integer,
-    auto_schedule_allstar                  integer,
-    allstar_team_id0                       integer,
-    allstar_team_id1                       integer,
-    schedule_file_1                        text,
-    schedule_file_2                        text,
-    rules_rule_5                           integer,
-    rules_minor_league_options             integer,
-    rules_trading                          integer,
-    rules_trading_deadline_events          integer,
-    rules_draft_pick_trading               integer,
-    rules_financials                       integer,
-    rules_amateur_draft                    integer,
-    rules_fa_compensation                  integer,
-    rules_schedule_balanced                integer,
-    rules_schedule_inter_league            integer,
-    rules_schedule_force_start_day         integer,
-    rules_trades_other_leagues             integer,
-    rules_free_agents_from_other_leagues   integer,
-    rules_free_agents_leave_other_leagues  integer,
-    rules_allstar_game                     integer,
-    rules_spring_training                  integer,
-    rules_active_roster_limit              integer,
-    rules_secondary_roster_limit           integer,
-    rules_expanded_roster_limit            integer,
-    rules_min_service_days                 integer,
-    rules_waiver_period_length             integer,
-    rules_dfa_period_length                integer,
-    rules_fa_minimum_years                 integer,
-    rules_salary_arbitration_minimum_years integer,
-    rules_minor_league_fa_minimum_years    integer,
-    rules_foreigner_limit                  integer,
-    rules_foreigner_pitcher_limit          integer,
-    rules_foreigner_hitter_limit           integer,
-    rules_schedule_games_per_team          integer,
-    rules_schedule_typical_series          integer,
-    rules_schedule_game_times              integer,
-    rules_schedule_preferred_start_day     integer,
-    rules_amateur_draft_rounds             integer,
-    rules_minimum_salary                   integer,
-    rules_salary_cap                       integer,
-    rules_player_salary0                   integer,
-    rules_player_salary1                   integer,
-    rules_player_salary2                   integer,
-    rules_player_salary3                   integer,
-    rules_player_salary4                   integer,
-    rules_player_salary5                   integer,
-    rules_player_salary6                   integer,
-    rules_player_salary7                   integer,
-    rules_average_coach_salary             integer,
-    rules_average_attendance               integer,
-    rules_average_national_media_contract  integer,
-    rules_cash_maximum                     integer,
-    rules_average_ticket_price             double precision,
-    rules_luxury_sharing                   integer,
-    rules_revenue_sharing                  integer,
-    rules_revenue_sharing_tax              integer,
-    rules_luxury_sharing_cap               integer,
-    rules_luxury_tax                       integer,
-    rules_national_media_contract_fixed    integer,
-    rules_owner_decides_budget             integer,
-    rules_schedule_auto_adjust_dates       integer,
-    rules_historical_import_rookies        integer,
-    avg_rating_contact                     integer,
-    avg_rating_gap                         integer,
-    avg_rating_power                       integer,
-    avg_rating_eye                         integer,
-    avg_rating_strikeouts                  integer,
-    avg_rating_stuff                       integer,
-    avg_rating_movement                    integer,
-    avg_rating_control                     integer,
-    avg_rating_fielding0                   integer,
-    avg_rating_fielding1                   integer,
-    avg_rating_fielding2                   integer,
-    avg_rating_fielding3                   integer,
-    avg_rating_fielding4                   integer,
-    avg_rating_fielding5                   integer,
-    avg_rating_fielding6                   integer,
-    avg_rating_fielding7                   integer,
-    avg_rating_fielding8                   integer,
-    avg_rating_fielding9                   integer,
-    avg_rating_overall                     integer,
-    avg_rating_age                         double precision,
-    league_totals_ab                       integer,
-    league_totals_h                        integer,
-    league_totals_d                        integer,
-    league_totals_t                        integer,
-    league_totals_hr                       integer,
-    league_totals_bb                       integer,
-    league_totals_hp                       integer,
-    league_totals_k                        integer,
-    league_totals_pa                       integer,
-    league_totals_babip                    double precision,
-    league_totals_mod_h                    double precision,
-    league_totals_mod_d                    double precision,
-    league_totals_mod_t                    double precision,
-    league_totals_mod_hr                   double precision,
-    league_totals_mod_bb                   double precision,
-    league_totals_mod_hp                   double precision,
-    league_totals_mod_k                    double precision,
-    league_totals_mod_babip                double precision,
-    ml_equivalencies_avg                   double precision,
-    ml_equivalencies_hr                    double precision,
-    ml_equivalencies_eb                    double precision,
-    ml_equivalencies_bb                    double precision,
-    ml_equivalencies_k                     double precision,
-    ml_equivalencies_hp                    double precision,
-    player_creation_modifier_contact       double precision,
-    player_creation_modifier_gap           double precision,
-    player_creation_modifier_power         double precision,
-    player_creation_modifier_eye           double precision,
-    player_creation_modifier_strikeouts    double precision,
-    player_creation_modifier_stuff         double precision,
-    player_creation_modifier_movement      double precision,
-    player_creation_modifier_control       double precision,
-    player_creation_modifier_speed         double precision,
-    player_creation_modifier_fielding      double precision,
-    financial_coefficient                  double precision,
-    world_start_year                       integer,
-    league_current_date                    date,
-    background_color_id                    text,
-    text_color_id                          text,
-    scouting_coach_id                      integer
-);
-
-\copy leagues FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPOBL.lg/import_export/csv/leagues.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
-
-create temporary table teams
-(
-    team_id                     integer PRIMARY KEY,
-    name                        text,
-    abbr                        text,
-    nickname                    text,
-    logo_file_name              text,
-    city_id                     integer,
-    park_id                     integer,
-    league_id                   integer,
-    sub_league_id               integer,
-    division_id                 integer,
-    nation_id                   integer,
-    parent_team_id              integer,
-    level                       integer,
-    prevent_any_moves           integer,
-    human_team                  integer,
-    human_id                    integer,
-    gender                      integer,
-    background_color_id         text,
-    text_color_id               text,
-    ballcaps_main_color_id      text,
-    ballcaps_visor_color_id     text,
-    jersey_main_color_id        text,
-    jersey_away_color_id        text,
-    jersey_secondary_color_id   text,
-    jersey_pin_stripes_color_id text,
-    allstar_team                integer,
-    historical_id               text
-);
-
-\copy teams FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPOBL.lg/import_export/csv/teams.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
-
-create temporary table games
-(
-    game_id         integer PRIMARY KEY,
-    league_id       integer,
-    home_team       integer,
-    away_team       integer,
-    attendance      integer,
-    date            text,
-    time            integer,
-    game_type       integer,
-    played          integer,
-    innings         integer,
-    runs0           integer,
-    runs1           integer,
-    hits0           integer,
-    hits1           integer,
-    errors0         integer,
-    errors1         integer,
-    winning_pitcher integer,
-    losing_pitcher  integer,
-    save_pitcher    integer,
-    starter0        integer,
-    starter1        integer
-);
-
-\copy games FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPOBL.lg/import_export/csv/games.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
-
 create temporary table human_manager_history_batting_stats
 (
     human_manager_id integer,
@@ -275,18 +46,18 @@ create temporary table human_manager_history_batting_stats
 
 );
 
-\copy human_manager_history_batting_stats FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPOBL.lg/import_export/csv/human_manager_history_batting_stats.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
+\copy human_manager_history_batting_stats FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/ootp/human_manager_history_batting_stats.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
 
 INSERT into stats.human_manager_batting_history(human_manager_id, team_id, season, league_id, sub_league_id, division_id, league_level_id, b_plate_appearance, b_at_bat, b_hit, b_strikeout, b_total_base, b_single, b_double, b_triple, b_home_run, b_stolen_base, b_caught_stealing, b_run_batted_in, b_run, b_walk, b_intentional_walk, b_hit_by_pitch, b_sacrifice_hit, b_sacrifice_fly, b_catcher_interference, b_ground_into_double_play, b_game, b_game_started, b_extra_base_hit, b_pitch_seen, b_run_created, b_woba)
 SELECT c.human_manager_id, team_id, year, c.league_id, sub_league_id, division_id, level_id, pa, ab, h, k, tb, s, d, t, hr, sb, cs, rbi, r, bb, ibb, hp, sh, sf, ci, gdp, gs/9, gs/9, ebh, pitches_seen, rc, woba
 FROM human_manager_history_batting_stats c
-         JOIN leagues l ON c.league_id = l.league_id AND c.year = l.season_year
-WHERE c.pa>0 AND l.league_state IN (1,2,3,4)
+         JOIN league.league l ON c.league_id = l.league_id
+WHERE c.pa>0 AND l.league_state_id IN (1,2,3,4)
 EXCEPT
-SELECT c2.human_manager_id, team_id, season, c2.league_id, sub_league_id, division_id, league_level_id, b_plate_appearance, b_at_bat, b_hit, b_strikeout, b_total_base, b_single, b_double, b_triple, b_home_run, b_stolen_base, b_caught_stealing, b_run_batted_in, b_run, b_walk, b_intentional_walk, b_hit_by_pitch, b_sacrifice_hit, b_sacrifice_fly, b_catcher_interference, b_ground_into_double_play, b_game, b_game_started, b_extra_base_hit, b_pitch_seen, b_run_created, b_woba
+SELECT c2.human_manager_id, team_id, season, c2.league_id, sub_league_id, division_id, c2.league_level_id, b_plate_appearance, b_at_bat, b_hit, b_strikeout, b_total_base, b_single, b_double, b_triple, b_home_run, b_stolen_base, b_caught_stealing, b_run_batted_in, b_run, b_walk, b_intentional_walk, b_hit_by_pitch, b_sacrifice_hit, b_sacrifice_fly, b_catcher_interference, b_ground_into_double_play, b_game, b_game_started, b_extra_base_hit, b_pitch_seen, b_run_created, b_woba
 FROM stats.human_manager_batting_history c2
-         JOIN leagues l ON c2.league_id = l.league_id AND c2.season = l.season_year
-WHERE l.league_state IN (1,2,3,4)
+         JOIN league.league l ON c2.league_id = l.league_id
+WHERE l.league_state_id IN (1,2,3,4)
 ON CONFLICT (human_manager_id, team_id, season, league_id, sub_league_id, division_id, league_level_id) DO UPDATE
     SET
         b_plate_appearance = EXCLUDED.b_plate_appearance ,
@@ -328,23 +99,25 @@ create temporary table players_individual_batting_stats
     PRIMARY KEY (player_id, opponent_id)
 );
 
-\copy players_individual_batting_stats FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPOBL.lg/import_export/csv/players_individual_batting_stats.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
+\copy players_individual_batting_stats FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/ootp/players_individual_batting_stats.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
 
-MERGE INTO stats.player_individual_batting pib
-USING players_individual_batting_stats s
-ON pib.player_id = s.player_id AND pib.opponent_player_id = s.opponent_id
-WHEN MATCHED AND s.ab != pib.b_at_bat THEN
-    UPDATE SET
-        b_at_bat = s.ab,
-        b_hit = s.h,
-        b_home_run = s.hr,
-        modified_by = current_user,
-        modified_ts = now()
-WHEN NOT MATCHED AND player_id IN (SELECT player_id FROM player.player)
-    AND opponent_id IN (SELECT player_id FROM player.player)
-    THEN
-    INSERT (player_id, opponent_player_id, b_at_bat, b_hit, b_home_run)
-    VALUES (s.player_id,s.opponent_id,s.ab,s.h,s.hr)
+INSERT INTO stats.player_individual_batting (player_id, opponent_player_id, b_at_bat, b_hit, b_home_run)
+SELECT
+    s.player_id,
+    s.opponent_id,
+    s.ab,
+    s.h,
+    s.hr
+FROM players_individual_batting_stats s
+    JOIN player.player as p ON s.player_id = p.player_id
+    JOIN player.player as o ON s.opponent_id = o.player_id
+EXCEPT SELECT player_id, opponent_player_id, b_at_bat, b_hit, b_home_run FROM stats.player_individual_batting
+ON CONFLICT (player_id, opponent_player_id) DO UPDATE
+SET b_at_bat = excluded.b_at_bat,
+    b_hit = excluded.b_hit,
+    b_home_run = excluded.b_home_run,
+    modified_ts = now(),
+    modified_by = current_user
 ;
 
 create temporary table team_batting_stats
@@ -390,7 +163,7 @@ create temporary table team_batting_stats
     PRIMARY KEY (team_id, year, league_id, level_id, split_id)
 );
 
-\copy team_batting_stats FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPOBL.lg/import_export/csv/team_batting_stats.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
+\copy team_batting_stats FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/ootp/team_batting_stats.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
 
 INSERT INTO stats.team_batting (team_id, season, league_id, league_level_id, b_plate_appearance, b_at_bat, b_hit, b_strikeout, b_total_base, b_single, b_double, b_triple, b_home_run, b_stolen_base, b_caught_stealing, b_run_batted_in, b_run, b_walk, b_intentional_walk, b_hit_by_pitch, b_sacrifice_hit, b_sacrifice_fly, b_catcher_interference, b_ground_into_double_play, b_game, b_game_start, b_run_created)
 SELECT
@@ -421,11 +194,11 @@ SELECT
     g,
     gs,
     rc
-FROM team_batting_stats tbs JOIN leagues l ON tbs.league_id = l.league_id AND tbs.year = l.season_year
-WHERE pa>0 AND l.league_state IN (1,2,3,4)
+FROM team_batting_stats tbs JOIN league.league l ON tbs.league_id = l.league_id
+WHERE pa>0 AND l.league_state_id IN (1,2,3,4)
 EXCEPT
-SELECT team_id, season, tb.league_id, league_level_id, b_plate_appearance, b_at_bat, b_hit, b_strikeout, b_total_base, b_single, b_double, b_triple, b_home_run, b_stolen_base, b_caught_stealing, b_run_batted_in, b_run, b_walk, b_intentional_walk, b_hit_by_pitch, b_sacrifice_hit, b_sacrifice_fly, b_catcher_interference, b_ground_into_double_play, b_game, b_game_start, b_run_created
-FROM stats.team_batting tb JOIN leagues l ON tb.league_id = l.league_id AND tb.season = l.season_year
+SELECT team_id, season, tb.league_id, l.league_level_id, b_plate_appearance, b_at_bat, b_hit, b_strikeout, b_total_base, b_single, b_double, b_triple, b_home_run, b_stolen_base, b_caught_stealing, b_run_batted_in, b_run, b_walk, b_intentional_walk, b_hit_by_pitch, b_sacrifice_hit, b_sacrifice_fly, b_catcher_interference, b_ground_into_double_play, b_game, b_game_start, b_run_created
+FROM stats.team_batting tb JOIN league.league l ON tb.league_id = l.league_id
 ON CONFLICT (team_id,season) DO UPDATE
     set
         league_id = EXCLUDED.league_id ,
@@ -502,7 +275,7 @@ create temporary table team_history_batting_stats
     PRIMARY KEY (team_id, year, league_id, level_id, split_id)
 );
 
-\copy team_history_batting_stats FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPOBL.lg/import_export/csv/team_history_batting_stats.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
+\copy team_history_batting_stats FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/ootp/team_history_batting_stats.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
 
 INSERT INTO stats.team_batting_history (team_id, season, league_id, sub_league_id, division_id, b_plate_appearance, b_at_bat, b_hit, b_strikeout, b_total_base, b_single, b_double, b_triple, b_home_run, b_stolen_base, b_caught_stealing, b_run_batted_in, b_run, b_walk, b_intentional_walk, b_hit_by_pitch, b_sacrifice_hit, b_sacrifice_fly, b_catcher_interference, b_ground_into_double_play, b_game, b_game_start, b_run_created)
 SELECT
@@ -534,12 +307,12 @@ SELECT
     g,
     gs,
     rc
-FROM team_history_batting_stats tbs JOIN leagues l ON tbs.league_id = l.league_id AND tbs.year = l.season_year
-WHERE pa>0 AND l.league_state IN (2,3,4)
+FROM team_history_batting_stats tbs JOIN league.league l ON tbs.league_id = l.league_id
+WHERE pa>0 AND l.league_state_id IN (2,3,4)
 EXCEPT
 SELECT tb.team_id, tb.season, tb.league_id, tb.sub_league_id, tb.division_id, tb.b_plate_appearance, tb.b_at_bat, tb.b_hit, tb.b_strikeout, tb.b_total_base, tb.b_single, tb.b_double, tb.b_triple, tb.b_home_run, tb.b_stolen_base, tb.b_caught_stealing, tb.b_run_batted_in, tb.b_run, tb.b_walk, tb.b_intentional_walk, tb.b_hit_by_pitch, tb.b_sacrifice_hit, tb.b_sacrifice_fly, tb.b_catcher_interference, tb.b_ground_into_double_play, tb.b_game, tb.b_game_start, tb.b_run_created
-FROM stats.team_batting_history tb JOIN leagues l ON tb.league_id = l.league_id AND tb.season = l.season_year
-WHERE tb.b_plate_appearance>0 AND l.league_state IN (2,3,4)
+FROM stats.team_batting_history tb JOIN league.league l ON tb.league_id = l.league_id
+WHERE tb.b_plate_appearance>0 AND l.league_state_id IN (2,3,4)
 ON CONFLICT (team_id,season) DO UPDATE
     set
         league_id = EXCLUDED.league_id ,
@@ -607,7 +380,12 @@ create temporary table players_career_batting_stats
     war          double precision
 );
 
-\copy players_career_batting_stats FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPOBL.lg/import_export/csv/players_career_batting_stats.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
+\copy players_career_batting_stats FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/ootp/players_career_batting_stats.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
+
+INSERT INTO league.league (league_id)
+select distinct league_id
+    from players_career_batting_stats
+except select league_id from league.league;
 
 INSERT INTO stats.player_batting_season(player_id, season, team_id, league_id, league_level_id, split_id, position_id, b_at_bat, b_hit, b_strikeout, b_plate_appearance, b_pitch, b_game, b_game_start, b_double, b_triple, b_home_run, b_run, b_run_batted_in, b_stolen_base, b_caught_stealing, b_walk, b_intentional_walk, b_ground_into_double_play, b_sacrifice_hit, b_sacrifice_fly, b_hit_by_pitch, b_catcher_interference, b_win_probability_added, stint, b_ubr, b_war)
 SELECT DISTINCT
@@ -643,11 +421,11 @@ SELECT DISTINCT
     stint,
     ubr,
     war
-FROM players_career_batting_stats s JOIN leagues l ON s.league_id = l.league_id AND s.year = l.season_year
-WHERE g>0 AND l.league_state IN (1,2,3,4)
+FROM players_career_batting_stats s JOIN league.league l ON s.league_id = l.league_id AND s.year = l.season_year
+WHERE g>0 AND l.league_state_id IN (1,2,3,4)
 EXCEPT
 SELECT tb.player_id, tb.season, tb.team_id, tb.league_id, tb.league_level_id, tb.split_id, tb.position_id, tb.b_at_bat, tb.b_hit, tb.b_strikeout, tb.b_plate_appearance, tb.b_pitch, tb.b_game, tb.b_game_start, tb.b_double, tb.b_triple, tb.b_home_run, tb.b_run, tb.b_run_batted_in, tb.b_stolen_base, tb.b_caught_stealing, tb.b_walk, tb.b_intentional_walk, tb.b_ground_into_double_play, tb.b_sacrifice_hit, tb.b_sacrifice_fly, tb.b_hit_by_pitch, tb.b_catcher_interference, tb.b_win_probability_added, tb.stint, tb.b_ubr, tb.b_war
-FROM stats.player_batting_season tb JOIN leagues l ON tb.league_id = l.league_id AND tb.season = l.season_year
+FROM stats.player_batting_season tb JOIN league.league l ON tb.league_id = l.league_id AND tb.season = l.season_year
 ON CONFLICT (player_id,season,team_id,split_id,stint, league_id, league_level_id) DO UPDATE
     SET
         position_id = EXCLUDED.position_id ,
@@ -678,13 +456,8 @@ ON CONFLICT (player_id,season,team_id,split_id,stint, league_id, league_level_id
         modified_ts = now()
     ;
 
-INSERT INTO league.league (league_id)
-select distinct league_id
-    from players_career_batting_stats
-except select league_id from league.league;
-
 INSERT INTO stats.player_batting_season(player_id, season, team_id, league_id, league_level_id, split_id, position_id, b_at_bat, b_hit, b_strikeout, b_plate_appearance, b_pitch, b_game, b_game_start, b_double, b_triple, b_home_run, b_run, b_run_batted_in, b_stolen_base, b_caught_stealing, b_walk, b_intentional_walk, b_ground_into_double_play, b_sacrifice_hit, b_sacrifice_fly, b_hit_by_pitch, b_catcher_interference, b_win_probability_added, stint, b_ubr, b_war)
-SELECT DISTINCT
+WITH a AS (SELECT DISTINCT ON (player_id, year,team_id, league_id, level_id, split_id)
     player_id,
     year,
     team_id,
@@ -725,6 +498,9 @@ WHERE (player_id,year,team_id,split_id,stint, league_id, level_id)
                    from players_career_batting_stats f) a
               group by player_id,year,team_id,split_id,stint, league_id, level_id
               having count(*)>1)
+ORDER BY player_id, year,team_id, league_id, level_id, split_id, g desc, ab desc)
+SELECT a.*
+FROM a
 EXCEPT
 SELECT tb.player_id, tb.season, tb.team_id, tb.league_id, tb.league_level_id, tb.split_id, tb.position_id, tb.b_at_bat, tb.b_hit, tb.b_strikeout, tb.b_plate_appearance, tb.b_pitch, tb.b_game, tb.b_game_start, tb.b_double, tb.b_triple, tb.b_home_run, tb.b_run, tb.b_run_batted_in, tb.b_stolen_base, tb.b_caught_stealing, tb.b_walk, tb.b_intentional_walk, tb.b_ground_into_double_play, tb.b_sacrifice_hit, tb.b_sacrifice_fly, tb.b_hit_by_pitch, tb.b_catcher_interference, tb.b_win_probability_added, tb.stint, tb.b_ubr, tb.b_war
 FROM stats.player_batting_season tb
@@ -790,7 +566,7 @@ create temporary table human_manager_history_fielding_stats
     PRIMARY KEY (human_manager_id, team_id, year, league_id, level_id, split_id)
 );
 
-\copy human_manager_history_fielding_stats FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPOBL.lg/import_export/csv/human_manager_history_fielding_stats_stats.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
+\copy human_manager_history_fielding_stats FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/ootp/human_manager_history_fielding_stats_stats.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
 
 INSERT INTO stats.human_manager_fielding_history(human_manager_id, team_id, season, league_id, sub_league_id, division_id, league_level_id, f_total_chance, f_assist, f_putout, f_error, f_double_play, f_triple_play, f_passed_ball, f_stolen_base, f_runner_thrown_out, f_earned_run, f_out, f_range)
 SELECT
@@ -814,13 +590,13 @@ SELECT
     ip/9 * 3 + ipf,
     range
 FROM human_manager_history_fielding_stats c
-         JOIN leagues l ON c.league_id = l.league_id AND c.year = l.season_year
-WHERE c.tc>0 AND l.league_state IN (1,2,3,4)
+         JOIN league.league l ON c.league_id = l.league_id
+WHERE c.tc>0 AND l.league_state_id IN (1,2,3,4)
 EXCEPT
-SELECT c2.human_manager_id, team_id, season, c2.league_id, sub_league_id, division_id, league_level_id, f_total_chance, f_assist, f_putout, f_error, f_double_play, f_triple_play, f_passed_ball, f_stolen_base, f_runner_thrown_out, f_earned_run, f_out, f_range
+SELECT c2.human_manager_id, team_id, season, c2.league_id, sub_league_id, division_id, l.league_level_id, f_total_chance, f_assist, f_putout, f_error, f_double_play, f_triple_play, f_passed_ball, f_stolen_base, f_runner_thrown_out, f_earned_run, f_out, f_range
 FROM stats.human_manager_fielding_history c2
-         JOIN leagues l ON c2.league_id = l.league_id AND c2.season = l.season_year
-WHERE l.league_state IN (1,2,3,4)
+         JOIN league.league l ON c2.league_id = l.league_id
+WHERE l.league_state_id IN (1,2,3,4)
 ON CONFLICT (human_manager_id, team_id, season) DO UPDATE
     SET
         league_id = EXCLUDED.league_id ,
@@ -871,7 +647,7 @@ create temporary table team_fielding_stats
     PRIMARY KEY (team_id, year, league_id, level_id, split_id, position)
 );
 
-\copy team_fielding_stats FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPOBL.lg/import_export/csv/team_fielding_stats_stats.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
+\copy team_fielding_stats FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/ootp/team_fielding_stats_stats.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
 
 INSERT INTO stats.team_fielding(team_id, season, league_id, league_level_id, f_game, f_total_chance, f_assist, f_putout, f_error, f_double_play, f_triple_play, f_passed_ball, f_stolen_base, f_runner_thrown_out, f_earned_run, f_out, f_range)
 SELECT
@@ -893,11 +669,11 @@ SELECT
     ip/9*3 + ipf ,
     range
 FROM team_fielding_stats s
-    JOIN leagues l ON s.league_id = l.league_id AND s.year = l.season_year
-WHERE s.g>0 AND l.league_state IN (1,2,3,4)
+    JOIN league.league l ON s.league_id = l.league_id
+WHERE s.g>0 AND l.league_state_id IN (1,2,3,4)
 EXCEPT
-SELECT tb.team_id, season, tb.league_id, league_level_id, f_game, f_total_chance, f_assist, f_putout, f_error, f_double_play, f_triple_play, f_passed_ball, f_stolen_base, f_runner_thrown_out, f_earned_run, f_out, f_range
-FROM stats.team_fielding tb JOIN leagues l ON tb.league_id = l.league_id AND tb.season = l.season_year
+SELECT tb.team_id, season, tb.league_id, l.league_level_id, f_game, f_total_chance, f_assist, f_putout, f_error, f_double_play, f_triple_play, f_passed_ball, f_stolen_base, f_runner_thrown_out, f_earned_run, f_out, f_range
+FROM stats.team_fielding tb JOIN league.league l ON tb.league_id = l.league_id
 ON CONFLICT (team_id, season) DO UPDATE
     SET
         league_id = EXCLUDED.league_id ,
@@ -949,7 +725,7 @@ create temporary table team_history_fielding_stats
     PRIMARY KEY (team_id, year, league_id, level_id, split_id, position)
 );
 
-\copy team_history_fielding_stats FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPOBL.lg/import_export/csv/team_history_fielding_stats_stats.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
+\copy team_history_fielding_stats FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/ootp/team_history_fielding_stats_stats.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
 
 INSERT INTO stats.team_fielding_history(team_id, season, league_id, sub_league_id, division_id, f_game, f_total_chance, f_assist, f_putout, f_error, f_double_play, f_triple_play, f_passed_ball, f_stolen_base, f_runner_thrown_out, f_earned_run, f_out, f_range)
 SELECT
@@ -971,11 +747,11 @@ SELECT
     er ,
     ip/9*3 + ipf ,
     range
-FROM team_history_fielding_stats s JOIN leagues l ON s.league_id = l.league_id AND s.year = l.season_year
-WHERE s.g > 0 AND l.league_state IN (1,2,3,4)
+FROM team_history_fielding_stats s JOIN league.league l ON s.league_id = l.league_id
+WHERE s.g > 0 AND l.league_state_id IN (1,2,3,4)
 EXCEPT
 SELECT tb.team_id, tb.season, tb.league_id, tb.sub_league_id, tb.division_id, tb.f_game, tb.f_total_chance, tb.f_assist, tb.f_putout, tb.f_error, tb.f_double_play, tb.f_triple_play, tb.f_passed_ball, tb.f_stolen_base, tb.f_runner_thrown_out, tb.f_earned_run, tb.f_out, tb.f_range
-FROM stats.team_fielding_history tb JOIN leagues l ON tb.league_id = l.league_id AND tb.season = l.season_year
+FROM stats.team_fielding_history tb JOIN league.league l ON tb.league_id = l.league_id
 ON CONFLICT (team_id, season) DO UPDATE
     SET
         league_id = EXCLUDED.league_id ,
@@ -1040,7 +816,7 @@ create temporary table players_career_fielding_stats
     zr          double precision
 );
 
-\copy players_career_fielding_stats FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPOBL.lg/import_export/csv/players_career_fielding_stats.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
+\copy players_career_fielding_stats FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/ootp/players_career_fielding_stats.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
 
 INSERT INTO stats.player_fielding_season(player_id, season, team_id, league_id, league_level_id, split_id, position_id, stint,f_total_chance, f_assist, f_putout, f_earned_run, f_out, f_game, f_game_start, f_error, f_double_play, f_triple_play, f_passed_ball, f_stolen_base, f_runner_thrown_out, f_play, f_play_base, f_reached_on_error, f_opp, f_opp_made,f_framing,f_arm, f_zone_rating)
 SELECT
@@ -1083,11 +859,11 @@ SELECT
     framing,
     arm,
     zr
-FROM players_career_fielding_stats s JOIN leagues l ON s.league_id = l.league_id AND s.year = l.season_year
-WHERE s.g>0 AND l.league_state IN (1,2,3,4)
+FROM players_career_fielding_stats s JOIN league.league l ON s.league_id = l.league_id
+WHERE s.g>0 AND l.league_state_id IN (1,2,3,4)
 EXCEPT
 SELECT pbc.player_id, pbc.season, pbc.team_id, pbc.league_id, pbc.league_level_id, pbc.split_id, pbc.position_id, pbc.stint, pbc.f_total_chance, pbc.f_assist, pbc.f_putout, pbc.f_earned_run, pbc.f_out, pbc.f_game, pbc.f_game_start, pbc.f_error, pbc.f_double_play, pbc.f_triple_play, pbc.f_passed_ball, pbc.f_stolen_base, pbc.f_runner_thrown_out, pbc.f_play, pbc.f_play_base, pbc.f_reached_on_error, pbc.f_opp, pbc.f_opp_made, pbc.f_framing,pbc.f_arm, pbc.f_zone_rating
-    FROM stats.player_fielding_season pbc  JOIN leagues l ON pbc.league_id = l.league_id AND pbc.season = l.season_year
+    FROM stats.player_fielding_season pbc  JOIN league.league l ON pbc.league_id = l.league_id
 ON CONFLICT (player_id,season,team_id,league_id,league_level_id,split_id,position_id, stint) DO UPDATE
     SET
         f_total_chance  = EXCLUDED.f_total_chance ,
@@ -1193,7 +969,7 @@ create temporary table human_manager_history_pitching_stats
     PRIMARY KEY (human_manager_id, team_id, year, league_id, level_id, split_id)
 );
 
-\copy human_manager_history_pitching_stats FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPOBL.lg/import_export/csv/human_manager_history_pitching_stats.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
+\copy human_manager_history_pitching_stats FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/ootp/human_manager_history_pitching_stats.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
 
 INSERT INTO stats.human_manager_pitching_history (human_manager_id, team_id, season, league_id, sub_league_id, division_id, league_level_id, p_at_bat, p_out, p_batter_faced, p_total_base, p_hit, p_strikeout, p_run_support, p_walk, p_run, p_earned_run, p_ground_ball, p_fly_ball, p_pitch, p_game_start, p_win, p_loss, p_save, p_single, p_double, p_sacrifice_hit, p_sacrifice_fly, p_triple, p_home_run, p_balk, p_catcher_interference, p_intentional_walk, p_wild_pitch, p_hit_by_pitch, p_game_finish, p_double_play, p_quality_start, p_save_opportunity, p_blown_save, p_runner, p_complete_game, p_shutout, p_stolen_base, p_caught_stealing, p_hold, p_babip)
 SELECT
@@ -1244,14 +1020,14 @@ SELECT
     cs,
     hld,
     babip
-FROM human_manager_history_pitching_stats s JOIN leagues l ON s.league_id = l.league_id AND s.year = l.season_year
+FROM human_manager_history_pitching_stats s JOIN league.league l ON s.league_id = l.league_id
 WHERE ab>0
-AND l.league_state IN (1,2,3,4)
+AND l.league_state_id IN (1,2,3,4)
 EXCEPT
-SELECT c2.human_manager_id, team_id, season, c2.league_id, sub_league_id, division_id, league_level_id, p_at_bat, p_out, p_batter_faced, p_total_base, p_hit, p_strikeout, p_run_support, p_walk, p_run, p_earned_run, p_ground_ball, p_fly_ball, p_pitch, p_game_start, p_win, p_loss, p_save, p_single, p_double, p_sacrifice_hit, p_sacrifice_fly, p_triple, p_home_run, p_balk, p_catcher_interference, p_intentional_walk, p_wild_pitch, p_hit_by_pitch, p_game_finish, p_double_play, p_quality_start, p_save_opportunity, p_blown_save, p_runner, p_complete_game, p_shutout, p_stolen_base, p_caught_stealing, p_hold, p_babip
+SELECT c2.human_manager_id, team_id, season, c2.league_id, sub_league_id, division_id, l.league_level_id, p_at_bat, p_out, p_batter_faced, p_total_base, p_hit, p_strikeout, p_run_support, p_walk, p_run, p_earned_run, p_ground_ball, p_fly_ball, p_pitch, p_game_start, p_win, p_loss, p_save, p_single, p_double, p_sacrifice_hit, p_sacrifice_fly, p_triple, p_home_run, p_balk, p_catcher_interference, p_intentional_walk, p_wild_pitch, p_hit_by_pitch, p_game_finish, p_double_play, p_quality_start, p_save_opportunity, p_blown_save, p_runner, p_complete_game, p_shutout, p_stolen_base, p_caught_stealing, p_hold, p_babip
 FROM stats.human_manager_pitching_history c2
-    JOIN leagues l ON c2.league_id = l.league_id AND c2.season = l.season_year
-WHERE l.league_state IN (1,2,3,4)
+    JOIN league.league l ON c2.league_id = l.league_id
+WHERE l.league_state_id IN (1,2,3,4)
 ON CONFLICT (human_manager_id, team_id, season, league_id, sub_league_id, division_id, league_level_id) DO UPDATE
     SET
         p_at_bat  = EXCLUDED.p_at_bat ,
@@ -1372,7 +1148,7 @@ create temporary table team_bullpen_pitching_stats
     PRIMARY KEY (team_id, year, league_id, level_id, split_id)
 );
 
-\copy team_bullpen_pitching_stats FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPOBL.lg/import_export/csv/team_bullpen_pitching_stats.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
+\copy team_bullpen_pitching_stats FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/ootp/team_bullpen_pitching_stats.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
 
 INSERT INTO stats.team_pitching_bullpen(team_id, season, league_id, league_level_id, p_at_bat, p_out, p_batter_faced, p_total_base, p_hit, p_strikeout, p_run_support, p_walk, p_run, p_earned_run, p_ground_ball, p_fly_ball, p_pitch, p_game, p_game_start, p_win, p_loss, p_save, p_single, p_double, p_sacrifice_hit, p_sacrifice_fly, p_triple, p_home_run, p_balk, p_catcher_interference, p_intentional_walk, p_wild_pitch, p_hit_by_pitch, p_game_finish, p_double_play, p_quality_start, p_save_opportunity, p_blown_save, p_runner, p_complete_game, p_shutout, p_stolen_base, p_caught_stealing, p_hold, p_fip, p_babip)
 SELECT
@@ -1422,11 +1198,11 @@ SELECT
     hld,
     fip,
     babip
-FROM team_bullpen_pitching_stats s JOIN leagues l ON s.league_id = l.league_id AND s.year = l.season_year
-WHERE ab>0 AND l.league_state IN (1,2,3,4)
+FROM team_bullpen_pitching_stats s JOIN league.league l ON s.league_id = l.league_id
+WHERE ab>0 AND l.league_state_id IN (1,2,3,4)
 EXCEPT
 SELECT tpb.team_id, tpb.season, tpb.league_id, tpb.league_level_id, tpb.p_at_bat, tpb.p_out, tpb.p_batter_faced, tpb.p_total_base, tpb.p_hit, tpb.p_strikeout, tpb.p_run_support, tpb.p_walk, tpb.p_run, tpb.p_earned_run, tpb.p_ground_ball, tpb.p_fly_ball, tpb.p_pitch, tpb.p_game, tpb.p_game_start, tpb.p_win, tpb.p_loss, tpb.p_save, tpb.p_single, tpb.p_double, tpb.p_sacrifice_hit, tpb.p_sacrifice_fly, tpb.p_triple, tpb.p_home_run, tpb.p_balk, tpb.p_catcher_interference, tpb.p_intentional_walk, tpb.p_wild_pitch, tpb.p_hit_by_pitch, tpb.p_game_finish, tpb.p_double_play, tpb.p_quality_start, tpb.p_save_opportunity, tpb.p_blown_save, tpb.p_runner, tpb.p_complete_game, tpb.p_shutout, tpb.p_stolen_base, tpb.p_caught_stealing, tpb.p_hold, tpb.p_fip, tpb.p_babip
-FROM stats.team_pitching_bullpen tpb JOIN leagues l ON tpb.league_id = l.league_id AND tpb.season = l.season_year
+FROM stats.team_pitching_bullpen tpb JOIN league.league l ON tpb.league_id = l.league_id
 ON CONFLICT (team_id,season) DO UPDATE
     SET
         league_id = EXCLUDED.league_id ,
@@ -1553,7 +1329,7 @@ create temporary table team_history_pitching_stats
     PRIMARY KEY (team_id, year, league_id, level_id, split_id)
 );
 
-\copy team_history_pitching_stats FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPOBL.lg/import_export/csv/team_history_pitching_stats.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
+\copy team_history_pitching_stats FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/ootp/team_history_pitching_stats.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
 
 INSERT INTO stats.team_pitching_history(team_id, season, league_id, sub_league_id, division_id, p_at_bat, p_out, p_batter_faced, p_total_base, p_hit, p_strikeout, p_run_support, p_walk, p_run, p_earned_run, p_ground_ball, p_fly_ball, p_pitch, p_game, p_game_start, p_win, p_loss, p_save, p_single, p_double, p_sacrifice_hit, p_sacrifice_fly, p_triple, p_home_run, p_balk, p_catcher_interference, p_intentional_walk, p_wild_pitch, p_hit_by_pitch, p_game_finish, p_double_play, p_quality_start, p_save_opportunity, p_blown_save, p_runner, p_complete_game, p_shutout, p_stolen_base, p_caught_stealing, p_hold, p_fip, p_babip)
 SELECT
@@ -1604,12 +1380,12 @@ SELECT
     hld,
     fip,
     babip
-FROM team_history_pitching_stats s JOIN leagues l ON s.league_id = l.league_id AND s.year = l.season_year
-WHERE s.ab>0 AND l.league_state IN (2,3,4)
+FROM team_history_pitching_stats s JOIN league.league l ON s.league_id = l.league_id
+WHERE s.ab>0 AND l.league_state_id IN (2,3,4)
 EXCEPT
 SELECT tpb.team_id, tpb.season, tpb.league_id, tpb.sub_league_id, tpb.division_id, tpb.p_at_bat, tpb.p_out, tpb.p_batter_faced, tpb.p_total_base, tpb.p_hit, tpb.p_strikeout, tpb.p_run_support, tpb.p_walk, tpb.p_run, tpb.p_earned_run, tpb.p_ground_ball, tpb.p_fly_ball, tpb.p_pitch, tpb.p_game, tpb.p_game_start, tpb.p_win, tpb.p_loss, tpb.p_save, tpb.p_single, tpb.p_double, tpb.p_sacrifice_hit, tpb.p_sacrifice_fly, tpb.p_triple, tpb.p_home_run, tpb.p_balk, tpb.p_catcher_interference, tpb.p_intentional_walk, tpb.p_wild_pitch, tpb.p_hit_by_pitch, tpb.p_game_finish, tpb.p_double_play, tpb.p_quality_start, tpb.p_save_opportunity, tpb.p_blown_save, tpb.p_runner, tpb.p_complete_game, tpb.p_shutout, tpb.p_stolen_base, tpb.p_caught_stealing, tpb.p_hold, tpb.p_fip, tpb.p_babip
-FROM stats.team_pitching_history tpb JOIN leagues l ON tpb.league_id = l.league_id AND tpb.season = l.season_year
-WHERE tpb.p_at_bat>0 AND l.league_state IN (2,3,4)
+FROM stats.team_pitching_history tpb JOIN league.league l ON tpb.league_id = l.league_id
+WHERE tpb.p_at_bat>0 AND l.league_state_id IN (2,3,4)
 ON CONFLICT (team_id, season) DO UPDATE
     SET
         league_id = EXCLUDED.league_id ,
@@ -1735,7 +1511,7 @@ create temporary table team_pitching_stats
     PRIMARY KEY (team_id, year, league_id, level_id, split_id)
 );
 
-\copy team_pitching_stats FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPOBL.lg/import_export/csv/team_pitching_stats.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
+\copy team_pitching_stats FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/ootp/team_pitching_stats.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
 
 INSERT INTO stats.team_pitching(team_id, season, league_id, league_level_id, p_at_bat, p_out, p_batter_faced, p_total_base, p_hit, p_strikeout, p_run_support, p_walk, p_run, p_earned_run, p_ground_ball, p_fly_ball, p_pitch, p_game, p_game_start, p_win, p_loss, p_save, p_single, p_double, p_sacrifice_hit, p_sacrifice_fly, p_triple, p_home_run, p_balk, p_catcher_interference, p_intentional_walk, p_wild_pitch, p_hit_by_pitch, p_game_finish, p_double_play, p_quality_start, p_save_opportunity, p_blown_save, p_runner, p_complete_game, p_shutout, p_stolen_base, p_caught_stealing, p_hold, p_fip, p_babip)
 SELECT
@@ -1785,11 +1561,11 @@ SELECT
     hld,
     fip,
     babip
-FROM team_pitching_stats s JOIN leagues l ON s.league_id = l.league_id AND s.year = l.season_year
-WHERE ab>0 AND l.league_state IN (1,2,3,4)
+FROM team_pitching_stats s JOIN league.league l ON s.league_id = l.league_id
+WHERE ab>0 AND l.league_state_id IN (1,2,3,4)
 EXCEPT
 SELECT tb.team_id, tb.season, tb.league_id, tb.league_level_id, tb.p_at_bat, tb.p_out, tb.p_batter_faced, tb.p_total_base, tb.p_hit, tb.p_strikeout, tb.p_run_support, tb.p_walk, tb.p_run, tb.p_earned_run, tb.p_ground_ball, tb.p_fly_ball, tb.p_pitch, tb.p_game, tb.p_game_start, tb.p_win, tb.p_loss, tb.p_save, tb.p_single, tb.p_double, tb.p_sacrifice_hit, tb.p_sacrifice_fly, tb.p_triple, tb.p_home_run, tb.p_balk, tb.p_catcher_interference, tb.p_intentional_walk, tb.p_wild_pitch, tb.p_hit_by_pitch, tb.p_game_finish, tb.p_double_play, tb.p_quality_start, tb.p_save_opportunity, tb.p_blown_save, tb.p_runner, tb.p_complete_game, tb.p_shutout, tb.p_stolen_base, tb.p_caught_stealing, tb.p_hold, tb.p_fip, tb.p_babip
-FROM stats.team_pitching tb JOIN leagues l ON tb.league_id = l.league_id AND tb.season = l.season_year
+FROM stats.team_pitching tb JOIN league.league l ON tb.league_id = l.league_id
 ON CONFLICT (team_id, season) DO UPDATE
     SET
         league_id = EXCLUDED.league_id ,
@@ -1914,7 +1690,7 @@ create temporary table team_starting_pitching_stats
     PRIMARY KEY (team_id, year, league_id, level_id, split_id)
 );
 
-\copy team_starting_pitching_stats FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPOBL.lg/import_export/csv/team_starting_pitching_stats.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
+\copy team_starting_pitching_stats FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/ootp/team_starting_pitching_stats.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
 
 INSERT INTO stats.team_pitching_starting(team_id, season, league_id, league_level_id, p_at_bat, p_out, p_batter_faced, p_total_base, p_hit, p_strikeout, p_run_support, p_walk, p_run, p_earned_run, p_ground_ball, p_fly_ball, p_pitch, p_game, p_game_start, p_win, p_loss, p_save, p_single, p_double, p_sacrifice_hit, p_sacrifice_fly, p_triple, p_home_run, p_balk, p_catcher_interference, p_intentional_walk, p_wild_pitch, p_hit_by_pitch, p_game_finish, p_double_play, p_quality_start, p_save_opportunity, p_blown_save, p_runner, p_complete_game, p_shutout, p_stolen_base, p_caught_stealing, p_hold, p_fip, p_babip)
 SELECT
@@ -1964,11 +1740,11 @@ SELECT
     hld,
     fip,
     babip
-FROM team_starting_pitching_stats s JOIN leagues l ON s.league_id = l.league_id AND s.year = l.season_year
-WHERE ab>0 and l.league_state IN (1,2,3,4)
+FROM team_starting_pitching_stats s JOIN league.league l ON s.league_id = l.league_id
+WHERE ab>0 and l.league_state_id IN (1,2,3,4)
 EXCEPT
 SELECT tpb.team_id, tpb.season, tpb.league_id, tpb.league_level_id, tpb.p_at_bat, tpb.p_out, tpb.p_batter_faced, tpb.p_total_base, tpb.p_hit, tpb.p_strikeout, tpb.p_run_support, tpb.p_walk, tpb.p_run, tpb.p_earned_run, tpb.p_ground_ball, tpb.p_fly_ball, tpb.p_pitch, tpb.p_game, tpb.p_game_start, tpb.p_win, tpb.p_loss, tpb.p_save, tpb.p_single, tpb.p_double, tpb.p_sacrifice_hit, tpb.p_sacrifice_fly, tpb.p_triple, tpb.p_home_run, tpb.p_balk, tpb.p_catcher_interference, tpb.p_intentional_walk, tpb.p_wild_pitch, tpb.p_hit_by_pitch, tpb.p_game_finish, tpb.p_double_play, tpb.p_quality_start, tpb.p_save_opportunity, tpb.p_blown_save, tpb.p_runner, tpb.p_complete_game, tpb.p_shutout, tpb.p_stolen_base, tpb.p_caught_stealing, tpb.p_hold, tpb.p_fip, tpb.p_babip
-FROM stats.team_pitching_starting tpb JOIN leagues l ON tpb.league_id = l.league_id AND tpb.season = l.season_year
+FROM stats.team_pitching_starting tpb JOIN league.league l ON tpb.league_id = l.league_id
 ON CONFLICT (team_id,season) DO UPDATE
     SET
         league_id = EXCLUDED.league_id ,
@@ -2080,10 +1856,10 @@ create temporary table players_career_pitching_stats
     ra9war    double precision
 );
 
-\copy players_career_pitching_stats FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPOBL.lg/import_export/csv/players_career_pitching_stats.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
+\copy players_career_pitching_stats FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/ootp/players_career_pitching_stats.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
 
 INSERT INTO stats.player_pitching_season(player_id, season, team_id, league_id, league_level_id, split_id, p_out, p_at_bat, p_total_base, p_hit, p_strikeout, p_batter_faced, p_run_support, p_walk, p_run, p_earned_run, p_ground_ball, p_fly_ball, p_pitch, p_game, p_game_start, p_win, p_loss, p_save, p_single, p_double, p_sacrifice_hit, p_sacrifice_fly, p_triple, p_home_run, p_balk, p_catcher_interference, p_intentional_walk, p_wild_pitch, p_hit_by_pitch, p_game_finish, p_double_play, p_quality_start, p_save_opportunity, p_blown_save, p_runner, p_complete_game, p_shutout, p_stolen_base, p_caught_stealing, p_hold, p_inherited_runner, p_inherited_runner_score, p_win_probability_added, p_leverage_index, stint, p_shutdown, p_meltdown, p_war)
-SELECT DISTINCT
+SELECT DISTINCT ON (player_id, year, team_id, s.league_id, level_id, split_id, stint)
     player_id ,
     year ,
     team_id ,
@@ -2138,11 +1914,12 @@ SELECT DISTINCT
     sd ,
     md ,
     war
-FROM players_career_pitching_stats s JOIN leagues l ON s.league_id = l.league_id AND s.year = l.season_year
-WHERE s.g>0 AND l.league_state IN (1,2,3,4)
+FROM players_career_pitching_stats s JOIN league.league l ON s.league_id = l.league_id
+WHERE s.g>0 AND l.league_state_id IN (1,2,3,4)
 EXCEPT
 SELECT tpb.player_id, tpb.season, tpb.team_id, tpb.league_id, tpb.league_level_id, tpb.split_id, tpb.p_out, tpb.p_at_bat, tpb.p_total_base, tpb.p_hit, tpb.p_strikeout, tpb.p_batter_faced, tpb.p_run_support, tpb.p_walk, tpb.p_run, tpb.p_earned_run, tpb.p_ground_ball, tpb.p_fly_ball, tpb.p_pitch, tpb.p_game, tpb.p_game_start, tpb.p_win, tpb.p_loss, tpb.p_save, tpb.p_single, tpb.p_double, tpb.p_sacrifice_hit, tpb.p_sacrifice_fly, tpb.p_triple, tpb.p_home_run, tpb.p_balk, tpb.p_catcher_interference, tpb.p_intentional_walk, tpb.p_wild_pitch, tpb.p_hit_by_pitch, tpb.p_game_finish, tpb.p_double_play, tpb.p_quality_start, tpb.p_save_opportunity, tpb.p_blown_save, tpb.p_runner, tpb.p_complete_game, tpb.p_shutout, tpb.p_stolen_base, tpb.p_caught_stealing, tpb.p_hold, tpb.p_inherited_runner, tpb.p_inherited_runner_score, tpb.p_win_probability_added, tpb.p_leverage_index, tpb.stint, tpb.p_shutdown, tpb.p_meltdown, tpb.p_war
-FROM stats.player_pitching_season tpb JOIN leagues l ON tpb.league_id = l.league_id AND tpb.season = l.season_year
+FROM stats.player_pitching_season tpb JOIN league.league l ON tpb.league_id = l.league_id
+ORDER BY player_id, year, team_id, league_id, level_id, split_id, stint
 ON CONFLICT (player_id,season,team_id,league_id,league_level_id,split_id, stint) DO UPDATE
     SET
         p_out = EXCLUDED.p_out ,
@@ -2214,7 +1991,7 @@ create temporary table human_manager_history_record
     PRIMARY KEY (human_manager_id, team_id, year, league_id)
 );
 
-\copy human_manager_history_record FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPOBL.lg/import_export/csv/human_manager_history_record.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
+\copy human_manager_history_record FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/ootp/human_manager_history_record.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
 
 INSERT INTO stats.human_manager_record_history(human_manager_id, team_id, season, league_id, sub_league_id, division_id, r_game, r_win, r_loss, r_standing_position_division, r_game_behind, r_streak, r_magic_number)
 SELECT
@@ -2231,11 +2008,11 @@ SELECT
     gb,
     streak,
     magic_number
-FROM human_manager_history_record s JOIN leagues l ON s.league_id = l.league_id AND s.year = l.season_year
-WHERE s.g > 0 AND l.league_state IN (1,2,3,4)
+FROM human_manager_history_record s JOIN league.league l ON s.league_id = l.league_id
+WHERE s.g > 0 AND l.league_state_id IN (1,2,3,4)
 EXCEPT
 SELECT tpb.human_manager_id, team_id, season, tpb.league_id, sub_league_id, division_id, r_game, r_win, r_loss, r_standing_position_division, r_game_behind, r_streak, r_magic_number
-FROM stats.human_manager_record_history tpb JOIN leagues l ON tpb.league_id = l.league_id AND tpb.season = l.season_year
+FROM stats.human_manager_record_history tpb JOIN league.league l ON tpb.league_id = l.league_id
 ON CONFLICT (human_manager_id, team_id, season) DO UPDATE
     SET
         league_id = EXCLUDED.league_id ,
@@ -2263,15 +2040,21 @@ create temporary table players_league_leader
     PRIMARY KEY (player_id, league_id, sub_league_id, year, category, place)
 );
 
-\copy players_league_leader FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPOBL.lg/import_export/csv/players_league_leader.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
+\copy players_league_leader FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/ootp/players_league_leader.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
+
+INSERT INTO league.sub_league (league_id, sub_league_id)
+SELECT DISTINCT league_id, sub_league_id
+FROM players_league_leader
+ON CONFLICT (league_id, sub_league_id) DO NOTHING
+;
 
 INSERT INTO stats.player_league_leader (player_id, league_id, sub_league_id, season, category_id, place_order, l_amount)
 SELECT
     player_id, s.league_id, sub_league_id, year, category, place, amount
-FROM players_league_leader s JOIN leagues l ON s.league_id = l.league_id AND s.year = l.season_year
+FROM players_league_leader s JOIN league.league l ON s.league_id = l.league_id AND s.year = l.season_year
 EXCEPT
 SELECT pll.player_id, pll.league_id, pll.sub_league_id, pll.season, pll.category_id, pll.place_order, pll.l_amount
-FROM stats.player_league_leader pll JOIN leagues l ON pll.league_id = l.league_id AND pll.season = l.season_year
+FROM stats.player_league_leader pll JOIN league.league l ON pll.league_id = l.league_id AND pll.season = l.season_year
 ;
 
 create temporary table team_history_record
@@ -2293,12 +2076,12 @@ create temporary table team_history_record
     PRIMARY KEY (team_id, year)
 );
 
-\copy team_history_record FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPOBL.lg/import_export/csv/team_history_record.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
+\copy team_history_record FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/ootp/team_history_record.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
 
 INSERT INTO stats.team_record_history(team_id, season, league_id, sub_league_id, division_id, t_game, t_win, t_loss, t_standing_position, t_game_behind, t_streak, t_magic_number)
 SELECT
     team_id, year, s.league_id, sub_league_id, division_id, g, w, l, pos, gb, streak, magic_number
-FROM team_history_record s JOIN leagues l ON s.league_id = l.league_id
+FROM team_history_record s JOIN league.league l ON s.league_id = l.league_id
 EXCEPT
 SELECT trh.team_id, trh.season, trh.league_id, trh.sub_league_id, trh.division_id, trh.t_game, trh.t_win, trh.t_loss, trh.t_standing_position, trh.t_game_behind, trh.t_streak, trh.t_magic_number
 FROM stats.team_record_history trh
@@ -2331,14 +2114,14 @@ create temporary table team_record
     magic_number integer
 );
 
-\copy team_record FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPOBL.lg/import_export/csv/team_record.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
+\copy team_record FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/ootp/team_record.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
 
 DELETE FROM stats.team_record WHERE team_id NOT IN (SELECT team_id from team_record);
 
 INSERT INTO stats.team_record(team_id, t_game, t_win, t_loss, t_standing_position, t_game_behind, t_streak, t_magic_number)
 SELECT
     s.team_id, g, w, l, pos, gb, streak, magic_number
-FROM team_record s JOIN teams t ON s.team_id = t.team_id JOIN leagues l ON t.league_id = l.league_id
+FROM team_record s JOIN team.team t ON s.team_id = t.team_id JOIN league.league l ON t.league_id = l.league_id
 EXCEPT SELECT team_id, t_game, t_win, t_loss, t_standing_position, t_game_behind, t_streak, t_magic_number
 FROM stats.team_record
 ON CONFLICT (team_id) DO UPDATE
@@ -2363,7 +2146,7 @@ create temporary table players_streak
     ended     text
 );
 
-\copy players_streak FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPOBL.lg/import_export/csv/players_streak.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
+\copy players_streak FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/ootp/players_streak.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
 
 INSERT INTO stats.player_streak(player_id, league_id, streak_id, streak_sequence_id, streak_duration, has_ended_status, streak_value)
 SELECT
@@ -2421,7 +2204,7 @@ create temporary table players_game_batting_stats
     ubr          double precision
 );
 
-\copy players_game_batting_stats FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPOBL.lg/import_export/csv/players_game_batting.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
+\copy players_game_batting_stats FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/ootp/players_game_batting.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
 
 WITH a as (SELECT
     s.player_id,
@@ -2455,15 +2238,15 @@ WITH a as (SELECT
     ci,
     wpa,
     ubr
-FROM players_game_batting_stats s JOIN leagues l ON s.league_id = l.league_id AND s.year = l.season_year
-WHERE l.league_state IN (1,2,3,4) )
+FROM players_game_batting_stats s JOIN league.league l ON s.league_id = l.league_id AND s.year = l.season_year
+WHERE l.league_state_id IN (1,2,3,4) )
 INSERT INTO stats.player_batting_game(player_id, season, team_id, game_id, league_id, league_level_id, position_id, b_at_bat, b_hit, b_strikeout, b_plate_appearance, b_pitch_seen, b_game, b_game_start, b_double, b_triple, b_home_run, b_run, b_run_batted_in, b_stolen_base, b_caught_stealing, b_walk, b_intentional_walk, b_ground_into_double_play, b_sacrifice_hit, b_sacrifice_fly, b_hit_by_pitch, b_catcher_interference, b_win_probability_added, b_ubr)
 select a.player_id, year, team_id, game_id, league_id, level_id, a.position, ab, h, k, pa, pitches_seen, g, gs, d, t, hr, r, rbi, sb, cs, bb, ibb, gdp, sh, sf, hp, ci, wpa, ubr from a
 WHERE sequence = 1
 EXCEPT
 SELECT pbg.player_id, pbg.season, pbg.team_id, pbg.game_id, pbg.league_id, pbg.league_level_id, pbg.position_id, pbg.b_at_bat, pbg.b_hit, pbg.b_strikeout, pbg.b_plate_appearance, pbg.b_pitch_seen, pbg.b_game, pbg.b_game_start, pbg.b_double, pbg.b_triple, pbg.b_home_run, pbg.b_run, pbg.b_run_batted_in, pbg.b_stolen_base, pbg.b_caught_stealing, pbg.b_walk, pbg.b_intentional_walk, pbg.b_ground_into_double_play, pbg.b_sacrifice_hit, pbg.b_sacrifice_fly, pbg.b_hit_by_pitch, pbg.b_catcher_interference, pbg.b_win_probability_added, pbg.b_ubr
-FROM stats.player_batting_game pbg JOIN leagues l ON pbg.league_id = l.league_id AND pbg.season = l.season_year
-WHERE l.league_state IN (1,2,3,4)
+FROM stats.player_batting_game pbg JOIN league.league l ON pbg.league_id = l.league_id AND pbg.season = l.season_year
+WHERE l.league_state_id IN (1,2,3,4)
 ON CONFLICT (player_id, game_id, season) DO NOTHING
 ;
 
@@ -2524,11 +2307,10 @@ create temporary table players_game_pitching_stats
     stint     integer,
     outs      integer,
     sd        integer,
-    md        integer,
-    PRIMARY KEY (player_id, game_id)
+    md        integer
 );
 
-\copy players_game_pitching_stats FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPOBL.lg/import_export/csv/players_game_pitching_stats.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
+\copy players_game_pitching_stats FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/ootp/players_game_pitching_stats.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
 
 WITH a as (
 SELECT
@@ -2587,16 +2369,16 @@ SELECT
     stint,
     sd,
     md
-FROM players_game_pitching_stats s JOIN leagues l ON s.league_id = l.league_id AND s.year = l.season_year
-WHERE l.league_state IN (1,2,3,4))
+FROM players_game_pitching_stats s JOIN league.league l ON s.league_id = l.league_id AND s.year = l.season_year
+WHERE l.league_state_id IN (1,2,3,4))
 INSERT INTO stats.player_pitching_game (player_id, season, team_id, game_id, league_id, league_level_id, split_id, p_out, p_at_bat, p_total_base, p_hit, p_strikeout, p_batter_faced, p_run_support, p_walk, p_run, p_earned_run, p_ground_ball, p_fly_ball, p_pitch, p_game, p_game_start, p_win, p_loss, p_save, p_single, p_double, p_sacrifice_hit, p_sacrifice_fly, p_triple, p_home_run, p_balk, p_catcher_interference, p_intentional_walk, p_wild_pitch, p_hit_by_pitch, p_game_finish, p_double_play, p_quality_start, p_save_opportunity, p_blown_save, p_runner, p_complete_game, p_shutout, p_stolen_base, p_caught_stealing, p_hold, p_inherited_runner, p_inherited_runner_scored, p_win_probability_added, p_leverage_index, stint, p_shutdown, p_meltdown)
 SELECT a.player_id, year, team_id, game_id, league_id, level_id, split_id, outs, ab, tb, ha, k, bf, rs, bb, r, er, gb, fb, pi, g, gs, w, l, s, sa, da, sh, sf, ta, hra, bk, ci, iw, wp, hp, gf, dp, qs, svo, bs, ra, cg, sho, sb, cs, hld, ir, irs, wpa, li, stint, sd, md
 FROM a
 WHERE sequence = 1
 EXCEPT
 SELECT pbg.player_id, pbg.season, pbg.team_id, pbg.game_id, pbg.league_id, pbg.league_level_id, pbg.split_id, pbg.p_out, pbg.p_at_bat, pbg.p_total_base, pbg.p_hit, pbg.p_strikeout, pbg.p_batter_faced, pbg.p_run_support, pbg.p_walk, pbg.p_run, pbg.p_earned_run, pbg.p_ground_ball, pbg.p_fly_ball, pbg.p_pitch, pbg.p_game, pbg.p_game_start, pbg.p_win, pbg.p_loss, pbg.p_save, pbg.p_single, pbg.p_double, pbg.p_sacrifice_hit, pbg.p_sacrifice_fly, pbg.p_triple, pbg.p_home_run, pbg.p_balk, pbg.p_catcher_interference, pbg.p_intentional_walk, pbg.p_wild_pitch, pbg.p_hit_by_pitch, pbg.p_game_finish, pbg.p_double_play, pbg.p_quality_start, pbg.p_save_opportunity, pbg.p_blown_save, pbg.p_runner, pbg.p_complete_game, pbg.p_shutout, pbg.p_stolen_base, pbg.p_caught_stealing, pbg.p_hold, pbg.p_inherited_runner, pbg.p_inherited_runner_scored, pbg.p_win_probability_added, pbg.p_leverage_index, pbg.stint, pbg.p_shutdown, pbg.p_meltdown
-FROM stats.player_pitching_game pbg JOIN leagues l ON pbg.league_id = l.league_id AND pbg.season = l.season_year
-WHERE l.league_state IN (1,2,3,4)
+FROM stats.player_pitching_game pbg JOIN league.league l ON pbg.league_id = l.league_id AND pbg.season = l.season_year
+WHERE l.league_state_id IN (1,2,3,4)
 ON CONFLICT (player_id, game_id, season) DO NOTHING
 ;
 
@@ -2625,24 +2407,25 @@ create temporary table players_at_bat_batting_stats
     spot               integer,
     hit_loc            integer,
     hit_xy             integer,
-    exit_velo          integer,
-    launch_angle       integer
+    exit_velo          double precision,
+    launch_angle       integer,
+    sprint_speed       integer
 );
 
-\copy players_at_bat_batting_stats FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPOBL.lg/import_export/csv/players_at_bat_batting_stats.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
+\copy players_at_bat_batting_stats FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/ootp/players_at_bat_batting_stats.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
 
 WITH a AS (
 SELECT
     s.game_id,
     l.season_year,
-    CASE WHEN t.team_id = g.home_team THEN TRUE ELSE FALSE END as home_status,
+    CASE WHEN t.team_id = g.home_team_id THEN TRUE ELSE FALSE END as home_status,
     outs,
     spot,
-    row_number() over (partition by s.game_id, s.team_id, spot order by inning, CASE WHEN t.team_id = g.home_team THEN TRUE ELSE FALSE END, outs, s.spot) as spot_seq,
+    row_number() over (partition by s.game_id, s.team_id, spot order by inning, CASE WHEN t.team_id = g.home_team_id THEN TRUE ELSE FALSE END, outs, s.spot) as spot_seq,
     player_id,
     opponent_player_id,
     s.team_id,
-    CASE WHEN s.team_id = g.away_team THEN g.home_team ELSE g.away_team END as opponent_team_id,
+    CASE WHEN s.team_id = g.away_team_id THEN g.home_team_id ELSE g.away_team_id END as opponent_team_id,
     sac::boolean,
     balls,
     strikes,
@@ -2661,17 +2444,18 @@ SELECT
     hit_loc,
     hit_xy,
     exit_velo,
-    launch_angle::int2
+    launch_angle::int2,
+    sprint_speed
 FROM
-    players_at_bat_batting_stats s JOIN teams t ON s.team_id = t.team_id JOIN leagues l ON t.league_id = l.league_id
-    JOIN games g ON g.game_id = s.game_id
-WHERE l.league_state IN (1,2,3,4)
+    players_at_bat_batting_stats s JOIN team.team t ON s.team_id = t.team_id JOIN league.league l ON t.league_id = l.league_id
+    JOIN game.game_detail g ON g.game_id = s.game_id
+WHERE l.league_state_id IN (1,2,3,4)
 AND s.player_id IN (select player_id FROM player.player)
 AND s.opponent_player_id IN (select player_id FROM player.player))
 INSERT INTO stats.player_batting_at_bat (game_id, season, at_bat_num, player_id, opponent_player_id, team_id, opponent_team_id,
                                          sac_status, balls, strikes, result_id, base_1_status, base_2_status, base_3_status,
                                          close_status, pinch_status, inning, home_status, run_differential, outs, stolen_base,
-                                         caught_stealing, run_batted_in, run, batting_spot, hit_location, hit_xy, exit_velocity, launch_angle)
+                                         caught_stealing, run_batted_in, run, batting_spot, hit_location, hit_xy, exit_velocity, launch_angle, sprint_speed)
 SELECT
     game_id,
     season_year,
@@ -2701,7 +2485,8 @@ SELECT
     hit_loc,
     hit_xy,
     exit_velo,
-    launch_angle
+    launch_angle,
+    sprint_speed
 FROM a
 ON CONFLICT (game_id, season, at_bat_num) DO NOTHING
     ;
@@ -2709,19 +2494,19 @@ ON CONFLICT (game_id, season, at_bat_num) DO NOTHING
 INSERT INTO stats.team_stat_game (game_id, season, team_id, home_status, opponent_team_id, t_attendance, t_combination_shutout, t_game, t_loss, t_runs, t_runs_opponent, t_shutout, t_win)
 SELECT
     game_id,
-    season,
+    l.season_year,
     away_team_id as team_id,
     FALSE as home_status,
     home_team_id as opponent_team_id,
     gd.g_attendance as t_attendance,
-    CASE WHEN gd.g_runs_home = 0 AND (SELECT count(*) FROM stats.player_pitching_game ppg WHERE ppg.game_id = gd.game_id AND gd.away_team_id = ppg.team_id AND gd.season = ppg.season) > 1 THEN 1 ELSE 0 END AS t_combination_shutout,
+    CASE WHEN gd.g_runs_home = 0 AND (SELECT count(*) FROM stats.player_pitching_game ppg WHERE ppg.game_id = gd.game_id AND gd.away_team_id = ppg.team_id AND l.season_year = ppg.season) > 1 THEN 1 ELSE 0 END AS t_combination_shutout,
     1 as t_game,
     CASE WHEN g_runs_away < gd.g_runs_home THEN 1 ELSE 0 END AS t_loss,
     gd.g_runs_away AS t_runs,
     gd.g_runs_home AS t_runs_opponent,
     CASE WHEN g_runs_home = 0 THEN 1 ELSE 0 END as t_shutout,
     CASE WHEN g_runs_away > gd.g_runs_home THEN 1 ELSE 0 END AS t_win
-FROM game.game_detail gd JOIN league.league l ON gd.league_id = l.league_id AND gd.season = l.season_year AND l.league_state_id IN (1,2,3)
+FROM game.game_detail gd JOIN league.league l ON gd.league_id = l.league_id
 WHERE gd.played_status
 ON CONFLICT (game_id,team_id,season) DO NOTHING
     ;
@@ -2729,22 +2514,23 @@ ON CONFLICT (game_id,team_id,season) DO NOTHING
 INSERT INTO stats.team_stat_game (game_id, season, team_id, home_status, opponent_team_id, t_attendance, t_combination_shutout, t_game, t_loss, t_runs, t_runs_opponent, t_shutout, t_win)
 SELECT
     game_id,
-    season,
+    l.season_year,
     home_team_id as team_id,
     TRUE as home_status,
     away_team_id as opponent_team_id,
     gd.g_attendance as t_attendance,
-    CASE WHEN gd.g_runs_away = 0 AND (SELECT count(*) FROM stats.player_pitching_game ppg WHERE ppg.game_id = gd.game_id AND gd.home_team_id = ppg.team_id AND gd.season = ppg.season) > 1 THEN 1 ELSE 0 END AS t_combination_shutout,
+    CASE WHEN gd.g_runs_away = 0 AND (SELECT count(*) FROM stats.player_pitching_game ppg WHERE ppg.game_id = gd.game_id AND gd.home_team_id = ppg.team_id AND l.season_year = ppg.season) > 1 THEN 1 ELSE 0 END AS t_combination_shutout,
     1 as t_game,
     CASE WHEN g_runs_home < gd.g_runs_away THEN 1 ELSE 0 END AS t_loss,
     gd.g_runs_home AS t_runs,
     gd.g_runs_away AS t_runs_opponent,
     CASE WHEN g_runs_away = 0 THEN 1 ELSE 0 END as t_shutout,
     CASE WHEN g_runs_home > gd.g_runs_away THEN 1 ELSE 0 END AS t_win
-FROM game.game_detail gd JOIN league.league l ON gd.league_id = l.league_id AND gd.season = l.season_year AND l.league_state_id IN (1,2,3)
+FROM game.game_detail gd JOIN league.league l ON gd.league_id = l.league_id
 WHERE gd.played_status
 ON CONFLICT (game_id,team_id,season) DO NOTHING
     ;
+
 
 create temporary table league_history_batting_stats
 (
@@ -2793,7 +2579,7 @@ create temporary table league_history_batting_stats
     babip        double precision
 );
 
-\copy league_history_batting_stats FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPOBL.lg/import_export/csv/league_history_batting_stats.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
+\copy league_history_batting_stats FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/ootp/league_history_batting_stats.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
 
 
 INSERT INTO stats.league_batting (league_id, sub_league_id, season, league_level_id, b_plate_appearance, b_at_bat, b_hit, b_strikeout, b_total_base, b_single, b_double, b_triple, b_home_run, b_stolen_base, b_caught_stealing, b_run_batted_in, b_run, b_walk, b_intentional_walk, b_hit_by_pitch, b_sacrifice_hit, b_sacrifice_fly, b_catcher_interference, b_ground_into_double_play, b_game, b_game_start, b_run_created, b_batting_average, b_on_base_percent, b_slugging_average, b_run_created_27, b_isolated_power, b_weighted_oba, b_ops, b_stolen_base_pct, b_strikeout_pct, b_walk_pct, b_win_probability_added, b_babip, b_extra_base_hit, b_pitch_seen)
@@ -2841,7 +2627,7 @@ SELECT
     pitches_seen
 FROM
     league_history_batting_stats as lhbs
-    JOIN leagues as l ON l.league_id = lhbs.league_id
+    JOIN league.league as l ON l.league_id = lhbs.league_id
 EXCEPT SELECT league_id, sub_league_id, season, league_level_id, b_plate_appearance, b_at_bat, b_hit, b_strikeout, b_total_base, b_single, b_double, b_triple, b_home_run, b_stolen_base, b_caught_stealing, b_run_batted_in, b_run, b_walk, b_intentional_walk, b_hit_by_pitch, b_sacrifice_hit, b_sacrifice_fly, b_catcher_interference, b_ground_into_double_play, b_game, b_game_start, b_run_created, b_batting_average, b_on_base_percent, b_slugging_average, b_run_created_27, b_isolated_power, b_weighted_oba, b_ops, b_stolen_base_pct, b_strikeout_pct, b_walk_pct, b_win_probability_added, b_babip, b_extra_base_hit, b_pitch_seen
 FROM stats.league_batting as lb
 ON CONFLICT (league_id, sub_league_id, season) DO UPDATE
@@ -2934,7 +2720,7 @@ create temporary table league_history_fielding_stats
     arm           float
 );
 
-\copy league_history_fielding_stats FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPOBL.lg/import_export/csv/league_history_fielding_stats.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
+\copy league_history_fielding_stats FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/ootp/league_history_fielding_stats.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
 
 INSERT INTO stats.league_fielding (season, league_id, sub_league_id, league_level_id, f_game, f_game_start, f_total_chance, f_assist, f_putout, f_error, f_double_play, f_triple_play, f_passed_ball, f_stolen_base, f_runner_thrown_out, f_earned_run, f_out, f_range, f_pct, f_rtop, f_cera, f_zone_rating, f_plays, f_plays_base, f_roe, f_efficiency, f_opportunities, f_opportunities_made, f_framing, f_arm)
 SELECT
@@ -2970,7 +2756,7 @@ framing,
 arm
 FROM
     league_history_fielding_stats as lhfs
-    JOIN leagues as l ON l.league_id = lhfs.league_id
+    JOIN league.league as l ON l.league_id = lhfs.league_id
 EXCEPT SELECT season, league_id, sub_league_id, league_level_id, f_game, f_game_start, f_total_chance, f_assist, f_putout, f_error, f_double_play, f_triple_play, f_passed_ball, f_stolen_base, f_runner_thrown_out, f_earned_run, f_out, f_range, f_pct, f_rtop, f_cera, f_zone_rating, f_plays, f_plays_base, f_roe, f_efficiency, f_opportunities, f_opportunities_made, f_framing, f_arm
 FROM stats.league_fielding as lf
 ON CONFLICT (league_id, sub_league_id, season) DO UPDATE
@@ -3090,7 +2876,7 @@ create temporary table league_history_pitching_stats
     md        integer
 );
 
-\copy league_history_pitching_stats FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPOBL.lg/import_export/csv/league_history_pitching_stats.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
+\copy league_history_pitching_stats FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/ootp/league_history_pitching_stats.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
 
 INSERT INTO stats.league_pitching (league_id, sub_league_id, league_level_id, season, split_id, p_at_bat, p_out, p_batter_faced, p_total_base, p_hit, p_strikeout, p_run_support, p_walk, p_run, p_earned_run, p_ground_ball, p_fly_ball, p_pitch, p_game, p_game_start, p_win, p_loss, p_save, p_single, p_double, p_sacrifice_hit, p_sacrifice_fly, p_triple, p_home_run, p_balk, p_catcher_interference, p_intentional_walk, p_wild_pitch, p_hit_by_pitch, p_game_finish, p_double_play, p_quality_start, p_save_opportunity, p_blown_save, p_runner, p_complete_game, p_shutout, p_stolen_base, p_caught_stealing, p_hold, p_fip, p_babip, p_run_9, p_batting_average, p_on_base_percent, p_slugging_average, p_ops, p_hit_9, p_steikeout_9, p_strikeout_pct, p_walk_pct, p_strikeout_walk_pct, p_home_run_9, p_walk_9, p_complete_game_pct, p_quality_start_pct, p_win_pct, p_run_support_game, p_save_pct, p_blown_save_pct, p_inherited_runner_score_pct, p_gfp, p_earned_run_average, p_pitch_game, p_ws, p_whip, p_gb_fb_pct, p_kbb_ratio, p_win_probability_added, p_war, p_ra9war, p_shutdown, p_meltdown, p_inherited_runner, p_inherited_runner_scored)
 SELECT
@@ -3176,7 +2962,7 @@ ir,
 irs
 FROM
     league_history_pitching_stats as lhps
-    JOIN leagues as l ON l.league_id = lhps.league_id
+    JOIN league.league as l ON l.league_id = lhps.league_id
 EXCEPT SELECT league_id, sub_league_id, league_level_id, season, split_id, p_at_bat, lp.p_out, p_batter_faced, p_total_base, p_hit, p_strikeout, p_run_support, p_walk, p_run, p_earned_run, p_ground_ball, p_fly_ball, p_pitch, p_game, p_game_start, p_win, p_loss, p_save, p_single, p_double, p_sacrifice_hit, p_sacrifice_fly, p_triple, p_home_run, p_balk, p_catcher_interference, p_intentional_walk, p_wild_pitch, p_hit_by_pitch, p_game_finish, p_double_play, p_quality_start, p_save_opportunity, p_blown_save, p_runner, p_complete_game, p_shutout, p_stolen_base, p_caught_stealing, p_hold, p_fip, p_babip, p_run_9, p_batting_average, p_on_base_percent, p_slugging_average, p_ops, p_hit_9, p_steikeout_9, p_strikeout_pct, p_walk_pct, p_strikeout_walk_pct, p_home_run_9, p_walk_9, p_complete_game_pct, p_quality_start_pct, p_win_pct, p_run_support_game, p_save_pct, p_blown_save_pct, p_inherited_runner_score_pct, p_gfp, p_earned_run_average, p_pitch_game, p_ws, p_whip, p_gb_fb_pct, p_kbb_ratio, p_win_probability_added, p_war, p_ra9war, p_shutdown, p_meltdown, p_inherited_runner, p_inherited_runner_scored
 FROM stats.league_pitching as lp
 ON CONFLICT (league_id, sub_league_id, season, split_id) DO UPDATE

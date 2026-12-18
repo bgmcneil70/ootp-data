@@ -1,327 +1,3 @@
-create temporary table leagues
-(
-    league_id                              integer PRIMARY KEY,
-    name                                   text,
-    abbr                                   text,
-    nation_id                              integer,
-    language_id                            integer,
-    gender                                 integer,
-    historical_league                      integer,
-    logo_file_name                         text,
-    players_path                           text,
-    start_date                             date,
-    preferred_start_date                   date,
-    pitcher_award_name                     text,
-    mvp_award_name                         text,
-    rookie_award_name                      text,
-    defense_award_name                     text,
-    fictional_players                      integer,
-    start_fantasy_draft                    integer,
-    trading_deadline                       integer,
-    winter_meetings                        integer,
-    arbitration_offering                   integer,
-    show_draft_pool                        integer,
-    rosters_expanded                       integer,
-    draft_date                             date,
-    rule_5_draft_date                      date,
-    international_fa_date                  date,
-    roster_expand_date                     date,
-    trade_deadline_date                    date,
-    allstar_date                           date,
-    days_until_deadline                    integer,
-    next_draft_type                        integer,
-    parent_league_id                       integer,
-    league_state                           integer,
-    season_year                            integer,
-    historical_year                        integer,
-    league_level                           integer,
-    stats_detail                           integer,
-    historical_import_path                 text,
-    foreigner_percentage                   integer,
-    was_ootp6                              integer,
-    was_65                                 integer,
-    allstar_game                           integer,
-    auto_schedule_allstar                  integer,
-    allstar_team_id0                       integer,
-    allstar_team_id1                       integer,
-    schedule_file_1                        text,
-    schedule_file_2                        text,
-    rules_rule_5                           integer,
-    rules_minor_league_options             integer,
-    rules_trading                          integer,
-    rules_trading_deadline_events          integer,
-    rules_draft_pick_trading               integer,
-    rules_financials                       integer,
-    rules_amateur_draft                    integer,
-    rules_fa_compensation                  integer,
-    rules_schedule_balanced                integer,
-    rules_schedule_inter_league            integer,
-    rules_schedule_force_start_day         integer,
-    rules_trades_other_leagues             integer,
-    rules_free_agents_from_other_leagues   integer,
-    rules_free_agents_leave_other_leagues  integer,
-    rules_allstar_game                     integer,
-    rules_spring_training                  integer,
-    rules_active_roster_limit              integer,
-    rules_secondary_roster_limit           integer,
-    rules_expanded_roster_limit            integer,
-    rules_min_service_days                 integer,
-    rules_waiver_period_length             integer,
-    rules_dfa_period_length                integer,
-    rules_fa_minimum_years                 integer,
-    rules_salary_arbitration_minimum_years integer,
-    rules_minor_league_fa_minimum_years    integer,
-    rules_foreigner_limit                  integer,
-    rules_foreigner_pitcher_limit          integer,
-    rules_foreigner_hitter_limit           integer,
-    rules_schedule_games_per_team          integer,
-    rules_schedule_typical_series          integer,
-    rules_schedule_game_times              integer,
-    rules_schedule_preferred_start_day     integer,
-    rules_amateur_draft_rounds             integer,
-    rules_minimum_salary                   integer,
-    rules_salary_cap                       integer,
-    rules_player_salary0                   integer,
-    rules_player_salary1                   integer,
-    rules_player_salary2                   integer,
-    rules_player_salary3                   integer,
-    rules_player_salary4                   integer,
-    rules_player_salary5                   integer,
-    rules_player_salary6                   integer,
-    rules_player_salary7                   integer,
-    rules_average_coach_salary             integer,
-    rules_average_attendance               integer,
-    rules_average_national_media_contract  integer,
-    rules_cash_maximum                     integer,
-    rules_average_ticket_price             double precision,
-    rules_luxury_sharing                   integer,
-    rules_revenue_sharing                  integer,
-    rules_revenue_sharing_tax              integer,
-    rules_luxury_sharing_cap               integer,
-    rules_luxury_tax                       integer,
-    rules_national_media_contract_fixed    integer,
-    rules_owner_decides_budget             integer,
-    rules_schedule_auto_adjust_dates       integer,
-    rules_historical_import_rookies        integer,
-    avg_rating_contact                     integer,
-    avg_rating_gap                         integer,
-    avg_rating_power                       integer,
-    avg_rating_eye                         integer,
-    avg_rating_strikeouts                  integer,
-    avg_rating_stuff                       integer,
-    avg_rating_movement                    integer,
-    avg_rating_control                     integer,
-    avg_rating_fielding0                   integer,
-    avg_rating_fielding1                   integer,
-    avg_rating_fielding2                   integer,
-    avg_rating_fielding3                   integer,
-    avg_rating_fielding4                   integer,
-    avg_rating_fielding5                   integer,
-    avg_rating_fielding6                   integer,
-    avg_rating_fielding7                   integer,
-    avg_rating_fielding8                   integer,
-    avg_rating_fielding9                   integer,
-    avg_rating_overall                     integer,
-    avg_rating_age                         double precision,
-    league_totals_ab                       integer,
-    league_totals_h                        integer,
-    league_totals_d                        integer,
-    league_totals_t                        integer,
-    league_totals_hr                       integer,
-    league_totals_bb                       integer,
-    league_totals_hp                       integer,
-    league_totals_k                        integer,
-    league_totals_pa                       integer,
-    league_totals_babip                    double precision,
-    league_totals_mod_h                    double precision,
-    league_totals_mod_d                    double precision,
-    league_totals_mod_t                    double precision,
-    league_totals_mod_hr                   double precision,
-    league_totals_mod_bb                   double precision,
-    league_totals_mod_hp                   double precision,
-    league_totals_mod_k                    double precision,
-    league_totals_mod_babip                double precision,
-    ml_equivalencies_avg                   double precision,
-    ml_equivalencies_hr                    double precision,
-    ml_equivalencies_eb                    double precision,
-    ml_equivalencies_bb                    double precision,
-    ml_equivalencies_k                     double precision,
-    ml_equivalencies_hp                    double precision,
-    player_creation_modifier_contact       double precision,
-    player_creation_modifier_gap           double precision,
-    player_creation_modifier_power         double precision,
-    player_creation_modifier_eye           double precision,
-    player_creation_modifier_strikeouts    double precision,
-    player_creation_modifier_stuff         double precision,
-    player_creation_modifier_movement      double precision,
-    player_creation_modifier_control       double precision,
-    player_creation_modifier_speed         double precision,
-    player_creation_modifier_fielding      double precision,
-    financial_coefficient                  double precision,
-    world_start_year                       integer,
-    league_current_date                    date,
-    background_color_id                    text,
-    text_color_id                          text,
-    scouting_coach_id                      integer
-);
-
-\copy leagues FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPOBL.lg/import_export/csv/leagues.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
-
-create temporary table teams
-(
-    team_id                     integer PRIMARY KEY,
-    name                        text,
-    abbr                        text,
-    nickname                    text,
-    logo_file_name              text,
-    city_id                     integer,
-    park_id                     integer,
-    league_id                   integer,
-    sub_league_id               integer,
-    division_id                 integer,
-    nation_id                   integer,
-    parent_team_id              integer,
-    level                       integer,
-    prevent_any_moves           integer,
-    human_team                  integer,
-    human_id                    integer,
-    gender                      integer,
-    background_color_id         text,
-    text_color_id               text,
-    ballcaps_main_color_id      text,
-    ballcaps_visor_color_id     text,
-    jersey_main_color_id        text,
-    jersey_away_color_id        text,
-    jersey_secondary_color_id   text,
-    jersey_pin_stripes_color_id text,
-    allstar_team                integer,
-    historical_id               text
-);
-
-\copy teams FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPOBL.lg/import_export/csv/teams.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
-
-create temporary table players
-(
-    player_id                   integer PRIMARY KEY,
-    team_id                     integer,
-    league_id                   integer,
-    position                    integer,
-    role                        integer,
-    first_name                  text,
-    last_name                   text,
-    nick_name                   text,
-    age                         integer,
-    date_of_birth               text,
-    city_of_birth_id            integer,
-    nation_id                   integer,
-    second_nation_id            integer,
-    weight                      integer,
-    height                      integer,
-    retired                     integer,
-    free_agent                  integer,
-    last_league_id              integer,
-    last_team_id                integer,
-    organization_id             integer,
-    last_organization_id        integer,
-    language_ids0               integer,
-    language_ids1               integer,
-    uniform_number              integer,
-    experience                  integer,
-    person_type                 integer,
-    bats                        integer,
-    throws                      integer,
-    personality_greed           integer,
-    personality_loyalty         integer,
-    personality_play_for_winner integer,
-    personality_work_ethic      integer,
-    personality_intelligence    integer,
-    personality_leader          integer,
-    historical_id               text,
-    historical_team_id          text,
-    best_contract_offer_id      integer,
-    injury_is_injured           integer,
-    injury_dtd_injury           integer,
-    injury_career_ending        integer,
-    injury_dl_left              integer,
-    injury_dl_playoff_round     integer,
-    injury_left                 integer,
-    dtd_injury_effect           integer,
-    dtd_injury_effect_hit       integer,
-    dtd_injury_effect_throw     integer,
-    dtd_injury_effect_run       integer,
-    injury_id                   integer,
-    injury_id2                  integer,
-    injury_dtd_injury2          integer,
-    injury_left2                integer,
-    dtd_injury_effect2          integer,
-    dtd_injury_effect_hit2      integer,
-    dtd_injury_effect_throw2    integer,
-    dtd_injury_effect_run2      integer,
-    prone_overall               integer,
-    prone_leg                   integer,
-    prone_back                  integer,
-    prone_arm                   integer,
-    fatigue_pitches0            integer,
-    fatigue_pitches1            integer,
-    fatigue_pitches2            integer,
-    fatigue_pitches3            integer,
-    fatigue_pitches4            integer,
-    fatigue_pitches5            integer,
-    fatigue_points              integer,
-    fatigue_played_today        integer,
-    college                     integer,
-    acquired                    integer,
-    acquired_date               date,
-    draft_year                  integer,
-    draft_round                 integer,
-    draft_supplemental          integer,
-    draft_pick                  integer,
-    draft_overall_pick          integer,
-    draft_eligible              integer,
-    hsc_status                  integer,
-    redshirt                    integer,
-    picked_in_draft             integer,
-    school                      integer,
-    commit_school               integer,
-    hidden                      integer,
-    draft_league_id             integer,
-    draft_team_id               integer,
-    turned_coach                integer,
-    hall_of_fame                integer,
-    rust                        integer,
-    inducted                    integer,
-    strategy_override_team      integer,
-    strategy_stealing           integer,
-    strategy_running            integer,
-    strategy_bunt_for_hit       integer,
-    strategy_sac_bunt           integer,
-    strategy_hit_run            integer,
-    strategy_hook_start         integer,
-    strategy_hook_relief        integer,
-    strategy_pitch_count        integer,
-    strategy_pitch_around       integer,
-    strategy_never_pinch_hit    integer,
-    strategy_defensive_sub      integer,
-    strategy_dtd_sit_min        integer,
-    strategy_dtd_allow_ph       integer,
-    local_pop                   integer,
-    national_pop                integer,
-    draft_protected             integer,
-    morale                      integer,
-    morale_mod                  integer,
-    morale_player_performance   integer,
-    morale_team_performance     integer,
-    morale_team_transactions    integer,
-    morale_team_chemistry       integer,
-    morale_player_role          integer,
-    expectation                 integer,
-    on_loan                     integer,
-    loan_league_id              integer,
-    loan_team_id                integer
-);
-
-\copy players FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPOBL.lg/import_export/csv/players.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
-
 insert into player.coach (coach_id, first_name, last_name)
 values (-1, 'OSA','Scout')
 ON CONFLICT (coach_id) DO NOTHING;
@@ -372,7 +48,7 @@ create temporary table players_batting
     running_ratings_baserunning         integer
 );
 
-\copy players_batting FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPOBL.lg/import_export/csv/players_batting.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
+\copy players_batting FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/ootp/players_batting.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
 
 DELETE FROM player.player_batting WHERE player_id NOT IN (SELECT player_id FROM players_batting);
 
@@ -516,7 +192,7 @@ create temporary table players_fielding
     fielding_rating_pos9_pot         integer
 );
 
-\copy players_fielding FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPOBL.lg/import_export/csv/players_fielding.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
+\copy players_fielding FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/ootp/players_fielding.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
 
 DELETE FROM player.player_fielding WHERE player_id NOT IN (SELECT player_id FROM players_fielding);
 
@@ -641,7 +317,7 @@ create temporary table players_value
     pot_rating             integer
 );
 
-\copy players_value FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPOBL.lg/import_export/csv/players_value.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
+\copy players_value FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/ootp/players_value.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
 
 DELETE FROM player.player_value WHERE player_id NOT IN (SELECT player_id FROM players_value);
 
@@ -793,6 +469,18 @@ create temporary table players_pitching
     pitching_ratings_pitches_cutter              integer,
     pitching_ratings_pitches_circlechange        integer,
     pitching_ratings_pitches_knucklecurve        integer,
+    pitching_ratings_pitches_has_fastball        integer,
+    pitching_ratings_pitches_has_slider          integer,
+    pitching_ratings_pitches_has_curveball       integer,
+    pitching_ratings_pitches_has_screwball       integer,
+    pitching_ratings_pitches_has_forkball        integer,
+    pitching_ratings_pitches_has_changeup        integer,
+    pitching_ratings_pitches_has_sinker          integer,
+    pitching_ratings_pitches_has_splitter        integer,
+    pitching_ratings_pitches_has_knuckleball     integer,
+    pitching_ratings_pitches_has_cutter          integer,
+    pitching_ratings_pitches_has_circlechange    integer,
+    pitching_ratings_pitches_has_knucklecurve    integer,
     pitching_ratings_pitches_talent_fastball     integer,
     pitching_ratings_pitches_talent_slider       integer,
     pitching_ratings_pitches_talent_curveball    integer,
@@ -813,11 +501,11 @@ create temporary table players_pitching
     pitching_ratings_misc_hold                   integer
 );
 
-\copy players_pitching FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPOBL.lg/import_export/csv/players_pitching.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
+\copy players_pitching FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/ootp/players_pitching.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
 
 DELETE FROM player.player_pitching WHERE player_id NOT IN (SELECT player_id FROM players_pitching);
 
-INSERT INTO player.player_pitching (player_id, team_id, league_id, position_id, role_id, pr_overall_stuff, pr_overall_control, pr_overall_movement, pr_overall_hr_allowed, pr_overall_babip,pr_overall_balk, pr_overall_hp, pr_overall_wild_pitch, pr_vsr_stuff, pr_vsr_control, pr_vsr_movement, pr_vsr_hr_allowed, pr_vsr_babip, pr_vsr_balk, pr_vsr_hp, pr_vsr_wild_pitch, pr_vsl_stuff, pr_vsl_control, pr_vsl_movement, pr_vsl_hr_allowed, pr_vsl_babip, pr_vsl_balk, pr_vsl_hp, pr_vsl_wild_pitch, pr_talent_stuff, pr_talent_control, pr_talent_movement, pr_talent_hr_allowed, pr_talent_babip, pr_talent_balk, pr_talent_hp, pr_talent_wild_pitch, pr_pitches_fastball, pr_pitches_slider, pr_pitches_curve_ball, pr_pitches_screw_ball, pr_pitches_fork_ball, pr_pitches_change_up, pr_pitches_sinker, pr_pitches_splitter, pr_pitches_knuckle_ball, pr_pitches_cutter, pr_pitches_circle_change, pr_pitches_knuckle_curve, pr_pitches_talent_fastball, pr_pitches_talent_slider, pr_pitches_talent_curve_ball, pr_pitches_talent_screwball, pr_pitches_talent_fork_ball, pr_pitches_talent_change_up, pr_pitches_talent_sinker, pr_pitches_talent_splitter, pr_pitches_talent_knuckle_ball, pr_pitches_talent_cutter, pr_pitches_talent_circle_change, pr_pitches_talent_knuckle_curve, velocity_id, velocity_target_id, arm_slot_id, pr_misc_stamina, pr_misc_ground_fly, pr_misc_hold)
+INSERT INTO player.player_pitching (player_id, team_id, league_id, position_id, role_id, pr_overall_stuff, pr_overall_control, pr_overall_movement, pr_overall_hr_allowed, pr_overall_babip,pr_overall_balk, pr_overall_hp, pr_overall_wild_pitch, pr_vsr_stuff, pr_vsr_control, pr_vsr_movement, pr_vsr_hr_allowed, pr_vsr_babip, pr_vsr_balk, pr_vsr_hp, pr_vsr_wild_pitch, pr_vsl_stuff, pr_vsl_control, pr_vsl_movement, pr_vsl_hr_allowed, pr_vsl_babip, pr_vsl_balk, pr_vsl_hp, pr_vsl_wild_pitch, pr_talent_stuff, pr_talent_control, pr_talent_movement, pr_talent_hr_allowed, pr_talent_babip, pr_talent_balk, pr_talent_hp, pr_talent_wild_pitch, pr_pitches_fastball, pr_pitches_slider, pr_pitches_curve_ball, pr_pitches_screw_ball, pr_pitches_fork_ball, pr_pitches_change_up, pr_pitches_sinker, pr_pitches_splitter, pr_pitches_knuckle_ball, pr_pitches_cutter, pr_pitches_circle_change, pr_pitches_knuckle_curve, pr_pitches_talent_fastball, pr_pitches_talent_slider, pr_pitches_talent_curve_ball, pr_pitches_talent_screwball, pr_pitches_talent_fork_ball, pr_pitches_talent_change_up, pr_pitches_talent_sinker, pr_pitches_talent_splitter, pr_pitches_talent_knuckle_ball, pr_pitches_talent_cutter, pr_pitches_talent_circle_change, pr_pitches_talent_knuckle_curve, velocity_id, velocity_target_id, arm_slot_id, pr_misc_stamina, pr_misc_ground_fly, pr_misc_hold, pr_pitches_has_fastball, pr_pitches_has_slider, pr_pitches_has_curve_ball, pr_pitches_has_screw_ball, pr_pitches_has_fork_ball, pr_pitches_has_change_up, pr_pitches_has_sinker, pr_pitches_has_splitter, pr_pitches_has_knuckle_ball, pr_pitches_has_cutter, pr_pitches_has_circle_change, pr_pitches_has_knuckle_curve)
 SELECT
     player_id,
     CASE WHEN team_id > 0 THEN team_id END,
@@ -885,10 +573,22 @@ SELECT
     pitching_ratings_misc_arm_slot,
     pitching_ratings_misc_stamina,
     pitching_ratings_misc_ground_fly,
-    pitching_ratings_misc_hold
+    pitching_ratings_misc_hold,
+    pitching_ratings_pitches_has_fastball::boolean,
+    pitching_ratings_pitches_has_slider::boolean,
+    pitching_ratings_pitches_has_curveball::boolean,
+    pitching_ratings_pitches_has_screwball::boolean,
+    pitching_ratings_pitches_has_forkball::boolean,
+    pitching_ratings_pitches_has_changeup::boolean,
+    pitching_ratings_pitches_has_sinker::boolean,
+    pitching_ratings_pitches_has_splitter::boolean,
+    pitching_ratings_pitches_has_knuckleball::boolean,
+    pitching_ratings_pitches_has_cutter::boolean,
+    pitching_ratings_pitches_has_circlechange::boolean,
+    pitching_ratings_pitches_has_knucklecurve::boolean
 FROM players_pitching pp
 WHERE pp.player_id IN (SELECT player_id FROM player.player)
-EXCEPT SELECT player_id, team_id, league_id, position_id, role_id, pr_overall_stuff, pr_overall_control, pr_overall_movement, pr_overall_hr_allowed, pr_overall_babip,pr_overall_balk, pr_overall_hp, pr_overall_wild_pitch, pr_vsr_stuff, pr_vsr_control, pr_vsr_movement, pr_vsr_hr_allowed, pr_vsr_babip, pr_vsr_balk, pr_vsr_hp, pr_vsr_wild_pitch, pr_vsl_stuff, pr_vsl_control, pr_vsl_movement, pr_vsl_hr_allowed, pr_vsl_babip, pr_vsl_balk, pr_vsl_hp, pr_vsl_wild_pitch, pr_talent_stuff, pr_talent_control, pr_talent_movement, pr_talent_hr_allowed, pr_talent_babip, pr_talent_balk, pr_talent_hp, pr_talent_wild_pitch, pr_pitches_fastball, pr_pitches_slider, pr_pitches_curve_ball, pr_pitches_screw_ball, pr_pitches_fork_ball, pr_pitches_change_up, pr_pitches_sinker, pr_pitches_splitter, pr_pitches_knuckle_ball, pr_pitches_cutter, pr_pitches_circle_change, pr_pitches_knuckle_curve, pr_pitches_talent_fastball, pr_pitches_talent_slider, pr_pitches_talent_curve_ball, pr_pitches_talent_screwball, pr_pitches_talent_fork_ball, pr_pitches_talent_change_up, pr_pitches_talent_sinker, pr_pitches_talent_splitter, pr_pitches_talent_knuckle_ball, pr_pitches_talent_cutter, pr_pitches_talent_circle_change, pr_pitches_talent_knuckle_curve, velocity_id, velocity_target_id, arm_slot_id, pr_misc_stamina, pr_misc_ground_fly, pr_misc_hold
+EXCEPT SELECT player_id, team_id, league_id, position_id, role_id, pr_overall_stuff, pr_overall_control, pr_overall_movement, pr_overall_hr_allowed, pr_overall_babip,pr_overall_balk, pr_overall_hp, pr_overall_wild_pitch, pr_vsr_stuff, pr_vsr_control, pr_vsr_movement, pr_vsr_hr_allowed, pr_vsr_babip, pr_vsr_balk, pr_vsr_hp, pr_vsr_wild_pitch, pr_vsl_stuff, pr_vsl_control, pr_vsl_movement, pr_vsl_hr_allowed, pr_vsl_babip, pr_vsl_balk, pr_vsl_hp, pr_vsl_wild_pitch, pr_talent_stuff, pr_talent_control, pr_talent_movement, pr_talent_hr_allowed, pr_talent_babip, pr_talent_balk, pr_talent_hp, pr_talent_wild_pitch, pr_pitches_fastball, pr_pitches_slider, pr_pitches_curve_ball, pr_pitches_screw_ball, pr_pitches_fork_ball, pr_pitches_change_up, pr_pitches_sinker, pr_pitches_splitter, pr_pitches_knuckle_ball, pr_pitches_cutter, pr_pitches_circle_change, pr_pitches_knuckle_curve, pr_pitches_talent_fastball, pr_pitches_talent_slider, pr_pitches_talent_curve_ball, pr_pitches_talent_screwball, pr_pitches_talent_fork_ball, pr_pitches_talent_change_up, pr_pitches_talent_sinker, pr_pitches_talent_splitter, pr_pitches_talent_knuckle_ball, pr_pitches_talent_cutter, pr_pitches_talent_circle_change, pr_pitches_talent_knuckle_curve, velocity_id, velocity_target_id, arm_slot_id, pr_misc_stamina, pr_misc_ground_fly, pr_misc_hold, pr_pitches_has_fastball, pr_pitches_has_slider, pr_pitches_has_curve_ball, pr_pitches_has_screw_ball, pr_pitches_has_fork_ball, pr_pitches_has_change_up, pr_pitches_has_sinker, pr_pitches_has_splitter, pr_pitches_has_knuckle_ball, pr_pitches_has_cutter, pr_pitches_has_circle_change, pr_pitches_has_knuckle_curve
 FROM player.player_pitching
 ON CONFLICT (player_id) DO UPDATE
     SET
@@ -940,6 +640,20 @@ ON CONFLICT (player_id) DO UPDATE
         pr_pitches_cutter = EXCLUDED.pr_pitches_cutter ,
         pr_pitches_circle_change = EXCLUDED.pr_pitches_circle_change ,
         pr_pitches_knuckle_curve = EXCLUDED.pr_pitches_knuckle_curve ,
+
+        pr_pitches_has_fastball = EXCLUDED.pr_pitches_has_fastball ,
+        pr_pitches_has_slider = EXCLUDED.pr_pitches_has_slider ,
+        pr_pitches_has_curve_ball = EXCLUDED.pr_pitches_has_curve_ball ,
+        pr_pitches_has_screw_ball = EXCLUDED.pr_pitches_has_screw_ball ,
+        pr_pitches_has_fork_ball = EXCLUDED.pr_pitches_has_fork_ball ,
+        pr_pitches_has_change_up = EXCLUDED.pr_pitches_has_change_up ,
+        pr_pitches_has_sinker = EXCLUDED.pr_pitches_has_sinker ,
+        pr_pitches_has_splitter = EXCLUDED.pr_pitches_has_splitter ,
+        pr_pitches_has_knuckle_ball = EXCLUDED.pr_pitches_has_knuckle_ball ,
+        pr_pitches_has_cutter = EXCLUDED.pr_pitches_has_cutter ,
+        pr_pitches_has_circle_change = EXCLUDED.pr_pitches_has_circle_change ,
+        pr_pitches_has_knuckle_curve = EXCLUDED.pr_pitches_has_knuckle_curve ,
+
         pr_pitches_talent_fastball = EXCLUDED.pr_pitches_talent_fastball ,
         pr_pitches_talent_slider = EXCLUDED.pr_pitches_talent_slider ,
         pr_pitches_talent_curve_ball = EXCLUDED.pr_pitches_talent_curve_ball ,
@@ -977,7 +691,7 @@ create temporary table players_awards
     finish        integer
 );
 
-\copy players_awards FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPOBL.lg/import_export/csv/players_awards.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
+\copy players_awards FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/ootp/players_awards.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
 
 INSERT INTO player.player_award_season (player_id, league_id, team_id, sub_league_id, award_id, season, position_id, award_date, finish_order)
 SELECT
@@ -990,10 +704,10 @@ SELECT
     position,
     to_date(concat_ws('-',day,month,year),'DD-MM-YYYY'),
     finish
-FROM players_awards pa JOIN leagues l on pa.league_id = l.league_id and pa.season = l.season_year
+FROM players_awards pa JOIN league.league l on pa.league_id = l.league_id and pa.season = l.season_year AND l.league_state_id = 4
 EXCEPT
 SELECT player_id, pah.league_id, team_id, sub_league_id, award_id, season, position_id, award_date, finish_order
-FROM player.player_award_season pah JOIN leagues l on pah.league_id = l.league_id and pah.season = l.season_year
+FROM player.player_award_season pah JOIN league.league l on pah.league_id = l.league_id and pah.season = l.season_year
 ON CONFLICT (player_id, league_id, sub_league_id, award_id, season, award_date, position_id) DO UPDATE
     SET
         finish_order = EXCLUDED.finish_order,
@@ -1145,7 +859,7 @@ create temporary table players_scouted_ratings
     PRIMARY KEY (player_id,team_id,league_id,scouting_team_id)
 );
 
-\copy players_scouted_ratings FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPOBL.lg/import_export/csv/players_scouted_ratings.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
+\copy players_scouted_ratings FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/ootp/players_scouted_ratings.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
 
 DELETE FROM player.player_scouted_ratings WHERE (player_id,scouting_coach_id) NOT IN (SELECT DISTINCT player_id, scouting_coach_id FROM players_scouted_ratings);
 
@@ -1289,7 +1003,7 @@ select psr.player_id,
     scouting_accuracy,
     psr.overall,
     psr.talent
-FROM players_scouted_ratings psr JOIN players p ON psr.player_id = p.player_id
+FROM players_scouted_ratings psr JOIN player.player p ON psr.player_id = p.player_id
 EXCEPT SELECT player_id, team_id, league_id, position_id, role_id, scouting_coach_id, scouting_team_id, rr_speed, rr_stealing_rate, rr_stealing, rr_base_running, br_overall_contact, br_overall_gap, br_overall_eye, br_overall_strikeouts, br_overall_hp, br_overall_power, br_overall_babip, br_vsr_contact, br_vsr_gap, br_vsr_eye, br_vsr_strikeouts, br_vsr_hp, br_vsr_power, br_vsr_babip, br_vsl_contact, br_vsl_gap, br_vsl_eye, br_vsl_strikeouts, br_vsl_hp, br_vsl_power, br_vsl_babip, br_talent_contact, br_talent_gap, br_talent_eye, br_talent_strikeouts, br_talent_hp, br_talent_power, br_talent_babip, br_misc_bunt, br_misc_bunt_for_hit, gb_hitter_type_id, fb_hitter_type_id, pr_overall_stuff, pr_overall_movement, pr_overall_hr_allowed, pr_overall_control, pr_overall_babip, pr_overall_balk, pr_overall_hp, pr_overall_wild_pitch, pr_vsr_stuff, pr_vsr_movement, pr_vsr_hr_allowed, pr_vsr_control, pr_vsr_babip, pr_vsr_balk, pr_vsr_hp, pr_vsr_wild_pitch, pr_vsl_stuff, pr_vsl_movement, pr_vsl_hr_allowed, pr_vsl_control, pr_vsl_babip, pr_vsl_balk, pr_vsl_hp, pr_vsl_wild_pitch, pr_talent_stuff, pr_talent_movement, pr_talent_hr_allowed, pr_talent_control, pr_talent_babip, pr_talent_balk, pr_talent_hp, pr_talent_wild_pitch, pr_pitches_fastball, pr_pitches_slider, pr_pitches_curve_ball, pr_pitches_screwball, pr_pitches_fork_ball, pr_pitches_change_up, pr_pitches_sinker, pr_pitches_splitter, pr_pitches_knuckle_ball, pr_pitches_cutter, pr_pitches_circle_change, pr_pitches_knuckle_curve, pr_pitches_talent_fastball, pr_pitches_talent_slider, pr_pitches_talent_curve_ball, pr_pitches_talent_screw_ball, pr_pitches_talent_fork_ball, pr_pitches_talent_change_up, pr_pitches_talent_sinker, pr_pitches_talent_splitter, pr_pitches_talent_knuckle_ball, pr_pitches_talent_cutter, pr_pitches_talent_circle_change, pr_pitches_talent_knuckle_curve, velocity_id, velocity_target_id, arm_slot_id, pr_misc_stamina, pr_misc_ground_fly, pr_misc_hold, fr_infield_range, fr_infield_arm, fr_turn_double_play, fr_outfield_range, fr_outfield_arm, fr_catcher_arm, fr_catcher_ability, fr_catcher_framing, fr_infield_error, fr_outfield_error, fielding_rating_pos, fielding_potential_pos, overall_rating, talent_rating, scouting_accuracy_id, overall, talent
 FROM player.player_scouted_ratings
 ON CONFLICT (player_id, scouting_coach_id, scouting_team_id) DO UPDATE
@@ -1429,7 +1143,7 @@ create temporary table players_injury_history
     PRIMARY KEY (player_id, date, body_part, effect, length, day_to_day)
 );
 
-\copy players_injury_history FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPOBL.lg/import_export/csv/players_injury_history.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
+\copy players_injury_history FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/ootp/players_injury_history.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
 
 INSERT INTO player.player_injury_history (player_id, date, length, setbacks, day_to_day, effect_id, new_body_part_id)
 SELECT DISTINCT player_id,
@@ -1441,6 +1155,7 @@ SELECT DISTINCT player_id,
        body_part
 FROM players_injury_history s
 WHERE length != -1
+EXCEPT SELECT player_id, date, length, setbacks, day_to_day, effect_id, new_body_part_id FROM player.player_injury_history as pih
 ON CONFLICT (player_id, date,new_body_part_id, effect_id, length, day_to_day) DO UPDATE
     SET setbacks = excluded.setbacks,
         modified_ts = NOW(),
@@ -1456,8 +1171,9 @@ create temporary table player_history
     season       integer
 );
 
-\copy player_history FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/wporbl94/player_history.csv' DELIMITER ',' CSV HEADER encoding 'ISO-8859-1';
+\copy player_history FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/temp/player_history.csv' DELIMITER ',' CSV HEADER encoding 'ISO-8859-1';
 
+WITH a AS (select l.present_date as present_date FROM league.league l LIMIT 1)
 INSERT INTO player.player_note (note_date, player_id, note_type_id, note_text)
 SELECT
     history_date,
@@ -1470,35 +1186,56 @@ FROM (SELECT DISTINCT
           trim(split_part(history_text,']',1),'[') as player_history_type_code,
           split_part(history_text,']',2) as history_text
       FROM player_history ph
-               JOIN players p on ph.player_id = p.player_id
-               JOIN (select l.league_current_date as present_date FROM leagues l LIMIT 1) ll on 1=1
+               JOIN player.player p on ph.player_id = p.player_id,a
       where ph.history_date != ' Drafted'
-        AND to_date(history_date,'yyyymmdd') >= ll.present_date - interval '1 month'
+        AND to_date(history_date,'yyyymmdd') >= a.present_date - interval '1 month'
      ) s
 WHERE history_text != ''
 ON CONFLICT (player_id,note_date,note_text) DO NOTHING
 ;
 
-
-insert into player.prospect_list (prospect_list_date, league_id)
-select distinct note_date, (SELECT l.league_id FROM league.league l WHERE l.name_abbr = split_part(note_text,' in the ',2)) as league_id
-from player.player_note n
-where note_text like 'Named the #%'
-except SELECT prospect_list_date, league_id from player.prospect_list
-ON CONFLICT (prospect_list_date,league_id) DO NOTHING 
-
+WITH a AS (
+    select DISTINCT
+        (SELECT l.league_id FROM league.league l WHERE l.name_abbr = split_part(note_text,' in the ',2) LIMIT 1) as league_id,
+        note_date,
+        daterange(note_date,lead(note_date) OVER (partition by (SELECT l.league_id FROM league.league l WHERE l.name_abbr = split_part(note_text,' in the ',2) LIMIT 1) order by note_date),'[)') as duration,
+        (SELECT prospect_list_id FROM player.prospect_list pl WHERE pl.duration @> n.note_date AND pl.league_id = (SELECT l.league_id FROM league.league l WHERE l.name_abbr = split_part(note_text,' in the ',2) LIMIT 1) LIMIT 1) as prospect_list_id
+    from player.player_note n
+    where note_text like 'Named the #%'
+)
+MERGE INTO player.prospect_list pl2
+USING a AS a2
+ON a2.prospect_list_id = pl2.prospect_list_id
+WHEN NOT MATCHED BY TARGET THEN
+    INSERT (league_id, duration ) VALUES (a2.league_id, a2.duration)
+WHEN NOT MATCHED BY SOURCE THEN
+    DELETE;
 ;
 
-insert into player.prospect(prospect_list_id, player_id, prospect_rank)
-select (select l.prospect_list_id from player.prospect_list l where l.prospect_list_date = n.note_date
-                                                              AND l.league_id = (SELECT l.league_id FROM league.league l WHERE l.name_abbr = split_part(note_text,' in the ',2))),
-       player_id,
-       split_part(split_part(note_text,'#',2),' ',1)::smallint
-from player.player_note n
-where note_text like 'Named the #%'
-except select prospect_list_id, player_id, prospect_rank
-FROM player.prospect
-ON CONFLICT (prospect_list_id,player_id) DO NOTHING
+WITH a AS (
+    select DISTINCT
+        (SELECT l.league_id FROM league.league l WHERE l.name_abbr = split_part(n.note_text,' in the ',2) LIMIT 1) as league_id,
+        n.note_date,
+        split_part(n.note_text,' in the ',2),
+        n.note_text,
+        n.player_id,
+        split_part(split_part(note_text,'#',2),' ',1)::smallint as prospect_rank
+    from player.player_note n
+    where note_text like 'Named the #%'
+    ORDER BY 1,note_date, prospect_rank
+)
+insert into player.prospect_list_player(prospect_list_id, player_id, prospect_rank)
+select DISTINCT ON (pl.prospect_list_id, a.prospect_rank)
+    pl.prospect_list_id,
+    a.player_id,
+    a.prospect_rank
+from a
+ JOIN player.prospect_list pl ON pl.duration @> a.note_date AND a.league_id = pl.league_id
+WHERE pl.duration @> (SELECT present_date FROM league.league as l2 WHERE l2.league_id = pl.league_id)
+EXCEPT SELECT p.prospect_list_id, p.player_id, p.prospect_rank
+FROM player.prospect_list_player as p
+ON CONFLICT (prospect_list_id, prospect_rank) DO UPDATE
+SET player_id = excluded.player_id
 ;
 
 create temporary table players_salary_history
@@ -1510,20 +1247,22 @@ create temporary table players_salary_history
     uniform   text
 );
 
-\copy players_salary_history FROM '/Users/brianmcneil/Library/Containers/com.ootpdevelopments.ootp26macqlm/Data/Application Support/Out of the Park Developments/OOTP Baseball 26/saved_games/WPOBL.lg/import_export/csv/players_salary_history.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
+\copy players_salary_history FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/ootp/players_salary_history.csv' DELIMITER ',' NULL AS 'NULL' CSV HEADER encoding 'UTF-8';
 
-INSERT INTO player.player_salary_history (player_id, team_id, season, salary)
+INSERT INTO player.player_salary_history (player_id, team_id, season, salary, uniform_number)
 SELECT player_id,
 COALESCE(t.team_id,0) as team_id,
-year,
-salary
+h.year,
+salary,
+h.uniform
 FROM players_salary_history h
 LEFT JOIN team.team t ON h.team_id = t.team_id
-WHERE h.salary > 0 AND year > 0
-EXCEPT SELECT player_id, team_id, season, salary
+WHERE h.salary > 0 AND h.year > 0
+EXCEPT SELECT player_id, team_id, season, salary, uniform_number
 FROM player.player_salary_history
 ON CONFLICT (player_id, team_id, season) DO UPDATE
 SET salary = excluded.salary,
+    uniform_number = excluded.uniform_number,
 modified_by = CURRENT_USER,
 modified_ts = NOW()
 ;

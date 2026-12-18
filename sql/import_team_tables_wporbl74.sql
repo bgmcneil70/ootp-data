@@ -487,7 +487,7 @@ create temporary table team_injuries
     season      integer
 );
 
-\copy team_injuries FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/wporbl74/team_injuries.csv' DELIMITER ',' CSV HEADER encoding 'ISO-8859-1';
+\copy team_injuries FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/team_injuries.csv' DELIMITER ',' CSV HEADER encoding 'ISO-8859-1';
 
 INSERT INTO team.team_injury (season, injury_date, team_id, player_id, injury_text, injury_seq_num)
 SELECT
@@ -525,7 +525,7 @@ create temporary table team_news
     season    integer
 );
 
-\copy team_news FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/wporbl74/team_news.csv' DELIMITER ',' CSV HEADER encoding 'ISO-8859-1';
+\copy team_news FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/team_news.csv' DELIMITER ',' CSV HEADER encoding 'ISO-8859-1';
 
 INSERT INTO team.team_news (season, team_id,news_date, player_id, news_text, news_id, news_seq_num)
 SELECT
@@ -566,7 +566,7 @@ create temporary table team_transactions
     season           integer
 );
 
-\copy team_transactions FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/wporbl74/team_transactions.csv' DELIMITER ',' CSV HEADER encoding 'ISO-8859-1';
+\copy team_transactions FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/team_transactions.csv' DELIMITER ',' CSV HEADER encoding 'ISO-8859-1';
 
 INSERT INTO team.team_transaction (season, team_id,transaction_date, transaction_text, transaction_type_id)
 SELECT

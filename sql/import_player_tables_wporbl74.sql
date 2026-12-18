@@ -1456,7 +1456,7 @@ create temporary table player_history
     season       integer
 );
 
-\copy player_history FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/wporbl74/player_history.csv' DELIMITER ',' CSV HEADER encoding 'ISO-8859-1';
+\copy player_history FROM '/Users/brianmcneil/Documents/Personal/ootp_stuff/ootp_sql/csv/player_history.csv' DELIMITER ',' CSV HEADER encoding 'ISO-8859-1';
 
 INSERT INTO player.player_note (note_date, player_id, note_type_id, note_text)
 SELECT
@@ -1479,26 +1479,48 @@ WHERE history_text != ''
 ON CONFLICT (player_id,note_date,note_text) DO NOTHING
 ;
 
-
-insert into player.prospect_list (prospect_list_date, league_id)
-select distinct note_date, (SELECT l.league_id FROM league.league l WHERE l.name_abbr = split_part(note_text,' in the ',2)) as league_id
-from player.player_note n
-where note_text like 'Named the #%'
-except SELECT prospect_list_date, league_id from player.prospect_list
-ON CONFLICT (prospect_list_date,league_id) DO NOTHING 
-
+WITH a AS (
+    select DISTINCT
+        (SELECT l.league_id FROM league.league l WHERE l.name_abbr = split_part(note_text,' in the ',2)) as league_id,
+        note_date,
+        daterange(note_date,lead(note_date) OVER (partition by (SELECT l.league_id FROM league.league l WHERE l.name_abbr = split_part(note_text,' in the ',2)) order by note_date),'[)') as duration,
+        (SELECT prospect_list_id FROM player.prospect_list pl WHERE pl.duration @> n.note_date AND pl.league_id = (SELECT l.league_id FROM league.league l WHERE l.name_abbr = split_part(note_text,' in the ',2))) as prospect_list_id
+    from player.player_note n
+    where note_text like 'Named the #%'
+)
+MERGE INTO player.prospect_list pl2
+USING a AS a2
+ON a2.prospect_list_id = pl2.prospect_list_id
+WHEN NOT MATCHED BY TARGET THEN
+    INSERT (league_id, duration ) VALUES (a2.league_id, a2.duration)
+WHEN NOT MATCHED BY SOURCE THEN
+    DELETE;
 ;
 
-insert into player.prospect(prospect_list_id, player_id, prospect_rank)
-select (select l.prospect_list_id from player.prospect_list l where l.prospect_list_date = n.note_date
-                                                              AND l.league_id = (SELECT l.league_id FROM league.league l WHERE l.name_abbr = split_part(note_text,' in the ',2))),
-       player_id,
-       split_part(split_part(note_text,'#',2),' ',1)::smallint
-from player.player_note n
-where note_text like 'Named the #%'
-except select prospect_list_id, player_id, prospect_rank
-FROM player.prospect
-ON CONFLICT (prospect_list_id,player_id) DO NOTHING
+WITH a AS (
+    select DISTINCT
+        (SELECT l.league_id FROM league.league l WHERE l.name_abbr = split_part(n.note_text,' in the ',2)) as league_id,
+        n.note_date,
+        split_part(n.note_text,' in the ',2),
+        n.note_text,
+        n.player_id,
+        split_part(split_part(note_text,'#',2),' ',1)::smallint as prospect_rank
+    from player.player_note n
+    where note_text like 'Named the #%'
+    ORDER BY 1,note_date, prospect_rank
+)
+insert into player.prospect_list_player(prospect_list_id, player_id, prospect_rank)
+select DISTINCT ON (pl.prospect_list_id, a.prospect_rank)
+    pl.prospect_list_id,
+    a.player_id,
+    a.prospect_rank
+from a
+ JOIN player.prospect_list pl ON pl.duration @> a.note_date AND a.league_id = pl.league_id
+WHERE pl.duration @> (SELECT present_date FROM league.league as l2 WHERE l2.league_id = pl.league_id)
+EXCEPT SELECT p.prospect_list_id, p.player_id, p.prospect_rank
+FROM player.prospect_list_player as p
+ON CONFLICT (prospect_list_id, prospect_rank) DO UPDATE
+SET player_id = excluded.player_id
 ;
 
 create temporary table players_salary_history
